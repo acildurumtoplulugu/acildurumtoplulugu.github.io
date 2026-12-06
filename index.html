@@ -78,6 +78,18 @@ aside{display:grid;gap:16px;align-content:start}
 .soon{background:var(--g);color:#fff;border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .soon h2{font-size:24px}.soon p{margin:4px 0 0;color:#dcefe4}
 .tw{overflow-x:auto;margin:12px 0}.tw table{border-collapse:collapse;min-width:280px;font-size:15px}.tw th,.tw td{border:1px solid var(--line);padding:6px 12px;text-align:left;white-space:nowrap}.tw th{background:var(--card)}
+.map{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px}
+.map svg{width:100%;height:auto;display:block}
+.map path{fill:light-dark(#d8e8de,#22382b);stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:fill .15s}
+.map path:hover{fill:light-dark(#8cc4a3,#2f6b48)}.map path.on{fill:var(--o)}
+.map path:focus-visible{outline:none;fill:var(--o);stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:3px 8px;border-radius:6px;transform:translate(-50%,-130%);white-space:nowrap;display:none}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.pick{width:100%;min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.links a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--g)}.links small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -85,7 +97,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 <body>
 <header><div class="wrap top">
   <a class="brand" href="#ana"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><rect x="3" y="3" width="34" height="34" rx="6" fill="#0f7a43"/><g fill="#fff"><circle cx="13" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="20" cy="11" r="3"/><path d="M9 30v-9a4 4 0 0 1 8 0v9zM23 30v-9a4 4 0 0 1 8 0v9zM16 30v-11a4 4 0 0 1 8 0v11z"/></g></svg>Acil Durum Topluluğu</a>
-  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#canta">Çanta listem</a><a href="#hakkinda">Hakkında</a></nav>
+  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#harita">İl haritası</a><a href="#canta">Çanta listem</a><a href="#hakkinda">Hakkında</a></nav>
 </div></header>
 <main id="view"></main>
 <footer><div class="wrap">Rehberler genel bilgilendirme amaçlıdır; resmi yönlendirmeler için AFAD ve Kızılay kaynaklarını takip edin. Acil durumda 112'yi arayın.</div></footer>
@@ -179,7 +191,7 @@ const SCENE=`<svg class="scene" viewBox="0 0 520 360" role="img" aria-label="Top
  <g><rect x="410" y="270" width="34" height="30" rx="6" fill="#f26a1b"/><rect x="420" y="262" width="14" height="10" rx="3" fill="none" stroke="#f26a1b" stroke-width="4"/><rect x="410" y="282" width="34" height="4" fill="#c9540f"/></g>
 </svg>`;
 function home(){
-  V.innerHTML=`<section class="hero"><div class="wrap hg"><div><h1>Afete hazırlık, panik değil plan işidir</h1><p>Türkiye'de yaşayanlar için deprem, sel ve uzun kesintilere karşı adım adım, sade ve uygulanabilir rehberler.</p><div class="btns"><a class="btn o" href="#deprem-cantasi">Deprem çantasıyla başla</a><a class="btn w" href="#canta">Çanta listemi aç</a></div></div>${SCENE}</div></section>
+  V.innerHTML=`<section class="hero"><div class="wrap hg"><div><h1>Afete hazırlık, panik değil plan işidir</h1><p>Türkiye'de yaşayanlar için deprem, sel ve uzun kesintilere karşı adım adım, sade ve uygulanabilir rehberler.</p><div class="btns"><a class="btn o" href="#deprem-cantasi">Deprem çantasıyla başla</a><a class="btn w" href="#canta">Çanta listemi aç</a><a class="btn w" href="#harita">İlimin bilgileri</a></div></div>${SCENE}</div></section>
   <section class="band wrap sec"><h2>Rehberler</h2><p>Her biri birkaç dakikada okunur ve bir hafta sonunda uygulanabilir.</p>${cards(G)}</section>
   <section class="band facts"><div class="wrap fg"><div><b>112</b><span>Ambulans, itfaiye, polis ve jandarma için tek acil numara</span></div><div><b>4 litre</b><span>Kişi başı günlük su ihtiyacı için yaygın öneri</span></div><div><b>72 saat</b><span>Çantanızın sizi idare etmesi gereken en kısa süre</span></div></div></section>
   <section class="band wrap"><div class="soon"><div><h2>Topluluk forumu yakında</h2><p>Soru sormak, deneyim paylaşmak ve bölgenizdeki hazırlıklı insanlarla tanışmak için.</p></div><a class="btn w" href="#hakkinda">Ne zaman açılacak?</a></div></section>`;
@@ -209,8 +221,40 @@ function kitView(){
 function about(){V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › Hakkında</div><h1>Bu site hakkında</h1><p class="lead">Acil Durum Topluluğu, Türkiye'de afetlere karşı bireysel ve ailece hazırlığı kolaylaştırmak için kuruluyor.</p>
   <h2>Yol haritası</h2><ol class="steps"><li>Rehber yazıları ve araçlar (şu an buradayız)</li><li>Sosyal medya ile topluluğu büyütmek</li><li>Soru-cevap ve bölgesel gruplar için topluluk forumu</li></ol>
   <h2>İlkelerimiz</h2><ul><li>Korku değil, sakin ve uygulanabilir bilgi</li><li>Resmi kaynaklarla (AFAD, Kızılay) uyumlu içerik</li><li>Reklam ve satış baskısı olmadan tavsiye</li></ul></article><aside><div class="box sos"><b>112</b><p>Acil durumda tek numara.</p></div></aside></div>`}
+let ILLER=null;
+function mapView(sel){
+  V.innerHTML=`<section class="band wrap"><div class="crumb"><a href="#ana">Ana sayfa</a> › İl haritası</div><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">İl il afet bilgileri</h1><p class="small" style="font-size:17px;margin:0 0 20px">Haritada ilinize tıklayın: AFAD il müdürlüğü, toplanma alanı sorgulama ve deprem tehlike bilgilerine tek yerden ulaşın.</p>
+  <div class="mapgrid"><div class="map" id="map"><p class="small" style="padding:40px;text-align:center">Harita yükleniyor…</p></div><aside><select class="pick" id="pick" aria-label="İl seçin"><option value="">İl seçin…</option></select><div class="box" id="info"><h3>Bir il seçin</h3><p class="small" style="margin:0">Haritadan ya da listeden ilinizi seçtiğinizde bilgiler burada görünür.</p></div></aside></div></section>`;
+  const go=d=>{ILLER=d;drawMap(sel)};
+  if(ILLER)go(ILLER);else fetch('iller.json').then(r=>r.json()).then(go).catch(()=>{document.getElementById('map').innerHTML='<p class="small" style="padding:40px;text-align:center">Harita yüklenemedi. Sayfayı yenileyin.</p>'});
+}
+function drawMap(sel){
+  const m=document.getElementById('map');if(!m)return;
+  const L=[...ILLER].sort((a,b)=>a.n.localeCompare(b.n,'tr'));
+  m.innerHTML=`<svg viewBox="15 135 1025 460" role="group" aria-label="Türkiye il haritası">${ILLER.map(c=>`<path d="${c.d}" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.n}"><title>${c.n}</title></path>`).join('')}</svg><div class="tip" id="tip"></div>`;
+  const pk=document.getElementById('pick');pk.innerHTML='<option value="">İl seçin…</option>'+L.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+  const tip=document.getElementById('tip');
+  m.onmousemove=e=>{const t=e.target.closest('path');if(!t){tip.style.display='none';return}const r=m.getBoundingClientRect();tip.textContent=t.getAttribute('aria-label');tip.style.display='block';tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px'};
+  m.onmouseleave=()=>tip.style.display='none';
+  m.onclick=e=>{const t=e.target.closest('path');if(t)location.hash='il-'+t.dataset.id};
+  m.onkeydown=e=>{const t=e.target.closest('path');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='il-'+t.dataset.id}};
+  pk.onchange=()=>{if(pk.value)location.hash='il-'+pk.value};
+  if(sel)showIl(sel);
+}
+function showIl(id){
+  const c=ILLER.find(x=>x.id===id);if(!c)return;
+  for(const p of document.querySelectorAll('#map path'))p.classList.toggle('on',p.dataset.id===id);
+  document.getElementById('pick').value=id;
+  document.getElementById('info').innerHTML=`<h3 style="font-size:24px">${c.n}</h3><p class="small" style="margin:0 0 12px">Plaka ${String(c.p).padStart(2,'0')}</p><ul class="links">
+   <li><a href="https://${c.id}.afad.gov.tr/" target="_blank" rel="noopener">${c.n} AFAD İl Müdürlüğü<small>İl afet planı, duyurular ve iletişim</small></a></li>
+   <li><a href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama" target="_blank" rel="noopener">Toplanma alanımı bul<small>e-Devlet ile adresinize en yakın alan</small></a></li>
+   <li><a href="https://www.turkiye.gov.tr/afad-turkiye-deprem-tehlike-haritalari" target="_blank" rel="noopener">Deprem tehlike haritası<small>AFAD, e-Devlet üzerinden</small></a></li>
+   <li><a href="https://deprem.afad.gov.tr/last-earthquakes" target="_blank" rel="noopener">Son depremler<small>AFAD canlı deprem listesi</small></a></li></ul>
+   <p class="small" style="margin:14px 0 0">Acil durumda <b>112</b>. İlinizdeki hazırlık için <a href="#aile-plani">aile afet planı</a> rehberine de bakın.</p>`;
+}
 function route(){
   const h=location.hash.slice(1)||'ana';const g=G.find(x=>x.id===h);
+  if(h==='harita'||h.startsWith('il-')){const id=h.startsWith('il-')?h.slice(3):'';if(ILLER&&document.getElementById('map')&&id){showIl(id);return}mapView(id);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#harita');window.scrollTo(0,0);return}
   if(g)guide(g);else if(h==='rehberler')list();else if(h==='canta')kitView();else if(h==='hakkinda')about();else home();
   for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h||(g&&a.getAttribute('href')==='#rehberler'));
   window.scrollTo(0,0);

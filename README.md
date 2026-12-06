@@ -5,3 +5,5 @@ Türkiye için afete hazırlık rehberi: deprem çantası, su ve gıda depolama,
 Site: https://acildurumtoplulugu.github.io/
 
 Acil durumda 112.
+
+İl sınırları: turkey-map-react (MIT, Copyright (c) 2020 Erdi Gökçe).
