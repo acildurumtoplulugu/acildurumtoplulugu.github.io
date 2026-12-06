@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acil Durum Topluluğu</title>
+<style>
+/* VOICE: sade, tanıdık, güven veren; klasik forum panosu
+   IDEA: 2000'lerin mahalle forumu: kategori tabloları, başlık şeritleri, gönderi kutuları
+   PICTURE: ana sayfadaki bölüm tablosu; başlıkta Türk bayrağı
+   COLOUR and TYPE: siyah zemin, beyaz yazı, gri çizgiler; tamamen siyah-beyaz; Tahoma/Verdana
+   LAYOUT: 1000px ortalanmış kutu; logo, menü, gezinti yolu, tablolar, alt bilgi */
+:root{color-scheme:dark;--bg:#000;--box:#0b0b0b;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--r1:#111;--r2:#181818;--g:#fff;--gd:#1c1c1c;--gl:#202020;--o:#fff;--a:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--a)}a:hover{color:#bdbdbd}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.page{max-width:1000px;margin:12px auto 24px;padding:0 10px}
+.head{background:linear-gradient(#2a2a2a,#111);color:#fff;border:1px solid var(--line);border-radius:6px 6px 0 0;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head a{color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.flag{flex:none;display:block;border:1px solid #444}
+.logo b{font:bold 24px/1.1 Verdana,Tahoma,sans-serif}
+.logo small{display:block;font-size:13px;color:#bdbdbd}
+.menu{background:var(--gl);border:1px solid var(--line);border-top:0;display:flex;flex-wrap:wrap}
+.menu a{padding:10px 14px;min-height:44px;display:flex;align-items:center;font-weight:bold;text-decoration:none;color:var(--ink);border-right:1px solid var(--line)}
+.menu a:hover,.menu a.on{background:#fff;color:#000}
+.wrap{background:var(--box);border:1px solid var(--line);border-top:0;padding:12px;display:grid;gap:14px}
+.crumb{font-size:14px;padding:8px 10px;background:var(--r1);border:1px solid var(--line)}
+.notice{border:1px solid #fff;background:#111;padding:8px 12px;font-size:14px}
+.notice b{color:var(--o)}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line)}
+caption{text-align:left;background:linear-gradient(#2a2a2a,#111);color:#fff;font-weight:bold;padding:8px 10px;font-size:15px}
+th{background:var(--gl);text-align:left;font-size:13px;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:bold}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(odd) td{background:var(--r1)}tbody tr:nth-child(even) td{background:var(--r2)}
+td.ic{width:52px;text-align:center}
+td.n{width:90px;text-align:center;font-size:14px;white-space:nowrap}
+td.l{width:200px;font-size:13px;color:var(--mut)}
+.bt{font-weight:bold;font-size:16px}
+.ds{font-size:14px;color:var(--mut);margin-top:2px}
+.lock td{color:var(--mut)}.lock .bt{color:var(--mut)}
+.badge{display:inline-block;font-size:12px;font-weight:bold;padding:0 6px;border-radius:3px;background:#fff;color:#000;vertical-align:2px;margin-left:4px}
+.post{display:grid;grid-template-columns:170px minmax(0,1fr);border:1px solid var(--line)}
+.ph{grid-column:1/-1;background:linear-gradient(#2a2a2a,#111);color:#fff;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pu{background:var(--r2);padding:12px;border-right:1px solid var(--line);font-size:13px;color:var(--mut)}
+.pu b{display:block;color:var(--g);font-size:15px}
+.av{width:64px;height:64px;margin:8px 0;border:1px solid var(--line);background:var(--box);display:grid;place-items:center}
+.pb{padding:14px 18px;background:var(--box)}
+.pb h1{font:bold 22px/1.2 Verdana,Tahoma,sans-serif;margin:0 0 10px;color:var(--g)}
+.pb h2{font:bold 17px/1.3 Verdana,Tahoma,sans-serif;margin:18px 0 6px;padding-bottom:3px;border-bottom:1px dotted var(--line)}
+.pb p,.pb li{max-width:70ch}
+.lead{font-style:italic;color:var(--mut)}
+.steps{padding-left:22px}.steps li{margin-bottom:6px}
+.note{border:1px dashed #fff;background:#111;padding:8px 12px;margin:14px 0}
+.note::before{content:"Not: ";font-weight:bold;color:var(--o)}
+.sig{border-top:1px solid var(--line);margin-top:18px;padding-top:6px;font-size:13px;color:var(--mut)}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.chk{list-style:none;padding:0;margin:0}
+.chk label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;border-bottom:1px dotted var(--line)}
+.chk input{width:20px;height:20px;accent-color:var(--g);flex:none}
+.bar{height:14px;border:1px solid var(--line);background:var(--r1);margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--g)}
+.btn{min-height:40px;padding:0 14px;border:1px solid #fff;background:#fff;color:#000;font:bold 14px Tahoma,sans-serif;border-radius:3px;cursor:pointer}
+.calc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.calc label{display:flex;gap:8px;align-items:center;font-weight:bold}
+.calc input{width:80px;min-height:40px;font-size:16px;padding:0 8px;border:1px solid var(--line);background:var(--box);color:var(--ink)}
+.res{font-weight:bold;font-size:20px;color:var(--g)}
+.stats td{font-size:14px}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:12px}
+@media(max-width:700px){td.l,th.l{display:none}td.n{width:64px}.post{grid-template-columns:minmax(0,1fr)}.pu{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.av{width:44px;height:44px;margin:0}td.ic{width:42px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="head"><a class="logo" href="#ana"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#fff"/><rect x="3" y="3" width="34" height="34" rx="4" fill="#000"/><g fill="#fff"><circle cx="13" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="20" cy="11" r="3"/><path d="M9 30v-9a4 4 0 0 1 8 0v9zM23 30v-9a4 4 0 0 1 8 0v9zM16 30v-11a4 4 0 0 1 8 0v11z"/></g></svg><span><b>Acil Durum Topluluğu</b><small>Türkiye'de afete hazırlık rehberi ve topluluğu</small></span></a><svg class="flag" width="66" height="44" viewBox="0 0 90 60" role="img" aria-label="Türk bayrağı"><rect width="90" height="60" fill="#e30a17"/><circle cx="30" cy="30" r="15" fill="#fff"/><circle cx="33.75" cy="30" r="12" fill="#e30a17"/><polygon fill="#fff" points="42.50,30.00 47.68,28.32 47.68,22.87 50.89,27.28 56.07,25.59 52.86,30.00 56.07,34.41 50.89,32.72 47.68,37.13 47.68,31.68"/></svg></div>
+ <nav class="menu" id="nav"><a href="#ana">Ana sayfa</a><a href="#canta">Çanta listem</a><a href="#su">Su hesaplayıcı</a><a href="#hakkinda">Hakkında</a></nav>
+ <div class="wrap" id="view"></div>
+ <div class="foot">Acil Durum Topluluğu · Rehberler genel bilgilendirme amaçlıdır, resmi duyurular için AFAD ve Kızılay'ı takip edin. · Acil durumda <b>112</b></div>
+</div>
+<script>
+{
+const IC={
+ canta:'M5 8h14v12H5zM9 8V5h6v3M5 13h14',ev:'M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5',su:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
+ gida:'M6 4v16M6 10h3V4M15 4c-2 0-3 3-3 6s1 4 3 4v6M15 4v16',plan:'M8 4h8v3H8zM6 6H5v15h14V6h-1M9 12h6M9 16h4',
+ yardim:'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z',enerji:'M13 2 5 14h6l-1 8 8-12h-6z',alan:'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'
+};
+const G=[
+ {id:'deprem-cantasi',i:'canta',t:'Deprem çantası nasıl hazırlanır?',s:'72 saat yetecek temel malzemeler ve çantayı nerede tutmalı.',m:6,
+  lead:'Büyük bir depremden sonra yardımın ulaşması günler sürebilir. Hazır bir çanta, ilk üç günü sizin ve ailenizin elinde tutar.',
+  body:`<h2>Çantada olması gerekenler</h2><ul><li>Su: kişi başı günde yaklaşık 4 litre, en az 3 gün için</li><li>Pişirmeden yenebilen gıda: konserve, kuruyemiş, bisküvi, enerji barı</li><li>El feneri, yedek pil ve dolu bir powerbank</li><li>Düdük (enkaz altında sesinizi duyurmak için)</li><li>İlk yardım çantası ve düzenli kullandığınız ilaçlar</li><li>Kimlik, tapu, sigorta poliçesi fotokopileri, su geçirmez poşette</li><li>Termal battaniye, yağmurluk, iş eldiveni, yedek kıyafet</li><li>Biraz nakit para, ıslak mendil, hijyen malzemeleri</li><li>Yedek gözlük; bebek, yaşlı veya evcil hayvan ihtiyaçları</li></ul>
+  <h2>Nerede tutulmalı?</h2><p>Çıkış kapısına yakın, herkesin bildiği ve kolayca alınabilecek bir yerde. Araçta ve iş yerinde daha küçük bir çanta da işe yarar.</p>
+  <div class="note">Çantayı yılda en az iki kez kontrol edin: su, gıda, ilaç ve pillerin tarihlerine bakın.</div>`},
+ {id:'ev-guvenligi',i:'ev',t:'Evinizi depreme karşı güvenli hale getirin',s:'Mobilya sabitleme, güvenli köşeler ve deprem anında ne yapılır.',m:5,
+  lead:'Depremde yaralanmaların önemli bir kısmı devrilen eşya ve düşen cisimlerden kaynaklanır. Bunların çoğu bir hafta sonu çalışmasıyla önlenebilir.',
+  body:`<h2>Sabitleme listesi</h2><ol class="steps"><li>Dolap, kitaplık ve gardırobu L demir veya sabitleme kayışıyla duvara bağlayın.</li><li>Ağır eşyaları alt raflara, kırılacakları kapaklı dolaplara koyun.</li><li>Yatağın üstünde çerçeve, raf veya ayna olmasın.</li><li>Televizyon ve buzdolabını kayışla sabitleyin.</li><li>Doğalgaz vanasının yerini ve nasıl kapatılacağını evdeki herkes bilsin.</li></ol>
+  <h2>Deprem anında: çök, kapan, tutun</h2><p>Sağlam bir masanın yanına çökün, başınızı ve boynunuzu kollarınızla koruyun, sarsıntı bitene kadar tutunun. Merdivene, balkona ve asansöre koşmayın.</p>
+  <div class="note">Binanızın dayanıklılığından emin değilseniz, belediyeniz veya bir inşaat mühendisi aracılığıyla bina tespiti yaptırmayı araştırın.</div>`},
+ {id:'su-depolama',i:'su',t:'Su depolama rehberi',s:'Ne kadar su, nasıl saklanır, ne zaman yenilenir; hesaplayıcı ile.',m:4,calc:1,
+  lead:'Su, depolanması gereken en önemli malzemedir. Şebeke suyu depremden sonra günlerce kesilebilir veya kirlenebilir.',
+  body:`<h2>Ne kadar su?</h2><p>İçme ve temel temizlik için kişi başı günde yaklaşık 4 litre hesaplayın. Sağdaki hesaplayıcı ailenize göre toplamı verir.</p>
+  <h2>Nasıl saklanır?</h2><ul><li>Açılmamış ambalajlı su en pratik çözümdür.</li><li>Serin, karanlık bir yerde, kimyasallardan uzakta tutun.</li><li>Rotasyon yapın: yaklaşık 6 ayda bir eskiyi günlük kullanıma alıp yenisini koyun.</li></ul>
+  <h2>Su biterse</h2><p>Şüpheli suyu bir bezden süzün ve en az 1 dakika fokurdayarak kaynatın. Su arıtma tableti veya filtre yedek olarak çantada dursun.</p>`},
+ {id:'gida-stogu',i:'gida',t:'Uzun ömürlü gıda stoğu',s:'Ne alınmalı, nasıl döndürülür, israf etmeden stok tutmak.',m:4,
+  lead:'Amaç dolu bir depo değil, ailenizin her zaman 1-2 hafta idare edebileceği, düzenli tüketilen bir stok.',
+  body:`<h2>Neler stoklanır?</h2><ul><li>Konserve sebze, baklagil, balık; ton balığı, nohut, fasulye</li><li>Bulgur, pirinç, makarna, mercimek</li><li>Kuruyemiş, kuru meyve, tahin, pekmez, bal</li><li>Süt tozu veya uzun ömürlü süt</li><li>Konserve açacağı ve küçük bir kamp ocağı</li></ul>
+  <h2>İlk giren ilk çıkar</h2><p>Yenileri rafın arkasına, eskileri önüne koyun. Ayda bir tarihlere bakın, tarihi yaklaşanları haftalık yemek planınıza ekleyin.</p>`},
+ {id:'aile-plani',i:'plan',t:'Aile afet planı',s:'Buluşma noktası, iletişim zinciri ve kimin ne yapacağı.',m:4,
+  lead:'Afet anında aile üyeleri farklı yerlerde olabilir. Önceden konuşulmuş basit bir plan, panik ve belirsizliği azaltır.',
+  body:`<ol class="steps"><li>Evin dışında bir buluşma noktası ve mahallenin dışında ikinci bir nokta belirleyin.</li><li>Başka bir şehirde yaşayan bir yakını "iletişim kişisi" seçin; herkes ona haber versin.</li><li>Önemli numaraları kağıda yazıp çantaya ve cüzdana koyun.</li><li>Çocukların okulunun afet planını öğrenin.</li><li>Yaşlı, engelli veya hasta aile üyeleri için kimin sorumlu olacağını belirleyin.</li><li>Planı yılda bir kez aileyle prova edin.</li></ol>
+  <div class="note">Telefon hatları yoğunken kısa mesaj, aramaya göre daha kolay iletilebilir.</div>`},
+ {id:'ilk-yardim',i:'yardim',t:'Temel ilk yardım ve ecza çantası',s:'Çantada neler olmalı ve neden bir eğitim almalısınız.',m:3,
+  lead:'Bir yazı ilk yardım eğitiminin yerini tutmaz, ama doğru malzeme ve temel bilgi büyük fark yaratır.',
+  body:`<h2>Ecza çantası</h2><ul><li>Steril gazlı bez, sargı bezi, flaster, yara bandı</li><li>Antiseptik solüsyon, eldiven, makas</li><li>Üçgen sargı, termal battaniye</li><li>Ağrı kesici ve kişisel ilaçlar (doktorunuza danışarak)</li></ul>
+  <h2>Eğitim alın</h2><p>Kızılay ve yetkili ilk yardım eğitim merkezleri sertifikalı temel ilk yardım eğitimi veriyor. Ücret ve tarihleri bulunduğunuz ildeki şubeden öğrenebilirsiniz.</p>
+  <div class="note">Ciddi yaralanmalarda önce 112'yi arayın ve görevlinin talimatlarını izleyin.</div>`},
+ {id:'elektrik-kesintisi',i:'enerji',t:'Uzun elektrik kesintisine hazırlık',s:'Aydınlatma, şarj, ısınma ve buzdolabı yönetimi.',m:3,
+  lead:'Afetten sonra elektrik günlerce gelmeyebilir. Küçük hazırlıklar telefonunuzu açık, evinizi aydınlık tutar.',
+  body:`<ul><li>Her odada bir el feneri veya şarjlı LED lamba</li><li>Dolu tutulan powerbank; ihtiyaca göre taşınabilir güç istasyonu veya küçük güneş paneli</li><li>Pilli veya kurmalı el radyosu, resmi duyurular için</li><li>Kışın battaniye ve uyku tulumu</li><li>Buzdolabını gereksiz açmayın; kapalı tutulduğunda soğuğu saatlerce korur.</li></ul>
+  <div class="note">Jeneratörü asla kapalı alanda, balkonda veya pencere önünde çalıştırmayın: karbonmonoksit zehirlenmesi öldürücüdür.</div>`},
+ {id:'toplanma-alani',i:'alan',t:'Toplanma alanınızı bulun',s:'En yakın acil toplanma alanını öğrenip yolunu prova edin.',m:2,
+  lead:'Afetten sonra ilk bilgi ve yardım çoğunlukla toplanma alanlarında organize edilir.',
+  body:`<ol class="steps"><li>e-Devlet'te AFAD'ın "Acil Toplanma Alanı Sorgulama" hizmetine girin.</li><li>Ev ve iş adresinize en yakın alanı not edin.</li><li>Aileyle bir gün yürüyerek gidin; yol üzerindeki riskli binaları ve alternatif yolları konuşun.</li><li>Alanı aile afet planınıza buluşma noktası olarak yazın.</li></ol>`}
+];
+const KIT=['Su (kişi başı 3 gün)','Konserve ve kuru gıda','El feneri ve yedek pil','Powerbank','Düdük','İlk yardım çantası','Düzenli ilaçlar','Belge fotokopileri','Termal battaniye','Yağmurluk ve eldiven','Nakit para','Yedek gözlük','Hijyen malzemeleri','Önemli numaralar (kağıtta)'];
+
+const ls={get(k,d){try{const v=localStorage.getItem('hr_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hr_'+k,JSON.stringify(v))}catch(e){}}};
+let kit=ls.get('kit',{}),calc=ls.get('calc',{p:4,d:3});
+const V=document.getElementById('view');
+const icon=k=>`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="3" fill="#000" stroke="#fff"/><path d="${IC[k]}" transform="translate(3.6 3.6) scale(.7)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const SEC=[
+ {t:'Temel hazırlık',ids:['deprem-cantasi','ev-guvenligi','aile-plani','toplanma-alani']},
+ {t:'Stok ve ihtiyaçlar',ids:['su-depolama','gida-stogu','ilk-yardim','elektrik-kesintisi']}
+];
+const FORUM=[['Genel sohbet','Tanışma, duyurular ve serbest konular'],['Soru ve cevap','Hazırlıkla ilgili sorularınızı sorun'],['Ekipman incelemeleri','Kullandığınız ürünler hakkında deneyimler'],['Bölgesel gruplar','İl ve ilçe bazında tanışma ve tatbikat']];
+const byId=id=>G.find(g=>g.id===id);
+const crumb=(...p)=>`<div class="crumb"><a href="#ana">Acil Durum Topluluğu</a>${p.map(x=>' » '+x).join('')}</div>`;
+function home(){
+  V.innerHTML=crumb()+`<div class="notice"><b>Duyuru:</b> Acil bir durumdaysanız bu siteyi değil <b>112</b>'yi arayın. Burası hazırlık ve bilgi paylaşımı içindir.</div>`+
+  SEC.map(s=>`<table><caption>${s.t}</caption><thead><tr><th></th><th>Rehber</th><th style="text-align:center">Okuma</th><th class="l">Bölüm</th></tr></thead><tbody>${s.ids.map(id=>{const g=byId(id);return `<tr><td class="ic">${icon(g.i)}</td><td><a class="bt" href="#${g.id}">${g.t}</a><div class="ds">${g.s}</div></td><td class="n">${g.m} dk</td><td class="l">${s.t}</td></tr>`}).join('')}</tbody></table>`).join('')+
+  `<table><caption>Araçlar</caption><tbody><tr><td class="ic">${icon('canta')}</td><td><a class="bt" href="#canta">Deprem çantası kontrol listem</a><div class="ds">Çantanıza koyduklarınızı işaretleyin, bu cihazda saklanır.</div></td><td class="n" id="kitN"></td></tr><tr><td class="ic">${icon('su')}</td><td><a class="bt" href="#su">Su hesaplayıcı</a><div class="ds">Aileniz için kaç litre su depolamanız gerektiğini hesaplayın.</div></td><td class="n"></td></tr></tbody></table>`+
+  `<table class="lock"><caption>Topluluk forumu <span class="badge">YAKINDA</span></caption><thead><tr><th></th><th>Forum</th><th style="text-align:center">Konu</th><th class="l">Son mesaj</th></tr></thead><tbody>${FORUM.map(f=>`<tr><td class="ic">${icon('plan')}</td><td><span class="bt">${f[0]}</span><div class="ds">${f[1]}</div></td><td class="n">0</td><td class="l">Henüz açılmadı</td></tr>`).join('')}</tbody></table>`+
+  `<table class="stats"><caption>Site istatistikleri</caption><tbody><tr><td>Toplam <b>${G.length}</b> rehber, <b>${G.reduce((a,g)=>a+g.m,0)}</b> dakikalık okuma. Forum bölümü ziyaretçi sayısı arttığında açılacak.</td></tr></tbody></table>`;
+  const n=KIT.filter((_,i)=>kit[i]).length;document.getElementById('kitN').textContent=`${n}/${KIT.length}`;
+}
+function guide(g){
+  const sec=SEC.find(s=>s.ids.includes(g.id)),i=G.indexOf(g),pv=G[(i-1+G.length)%G.length],nx=G[(i+1)%G.length];
+  V.innerHTML=crumb(sec.t,g.t)+`<div class="post"><div class="ph"><span>Konu: ${g.t}</span><span>${g.m} dakikalık okuma</span></div><div class="pu"><b>Yönetim</b><div class="av">${icon(g.i)}</div><span>Rehber yazısı</span></div><div class="pb"><h1>${g.t}</h1><p class="lead">${g.lead}</p>${g.body}${g.calc?calcHtml():''}<div class="sig">Bu yazı genel bilgilendirme amaçlıdır. Acil durumda 112'yi arayın.</div></div></div>
+  <div class="pager"><a href="#${pv.id}">« ${pv.t}</a><a href="#${nx.id}">${nx.t} »</a></div>`;
+  bindCalc();
+}
+function calcHtml(){return `<h2>Su hesaplayıcı</h2><div class="calc"><label for="cp">Kişi<input id="cp" type="number" min="1" max="20" value="${calc.p}"></label><label for="cd">Gün<input id="cd" type="number" min="1" max="30" value="${calc.d}"></label><span><span class="res" id="cr"></span> <span id="cs"></span></span></div>`}
+function bindCalc(){const p=document.getElementById('cp'),d=document.getElementById('cd');if(!p)return;
+  const up=()=>{const P=Math.max(1,Math.min(20,+p.value||1)),Dd=Math.max(1,Math.min(30,+d.value||1));calc={p:P,d:Dd};ls.set('calc',calc);const L=P*Dd*4;document.getElementById('cr').textContent=L+' litre';document.getElementById('cs').textContent=`(yaklaşık ${Math.ceil(L/5)} adet 5 litrelik damacana)`};
+  p.oninput=d.oninput=up;up()}
+function box(title,inner){return `<div class="post"><div class="ph"><span>${title}</span></div><div class="pu"><b>Araç</b><div class="av">${icon('canta')}</div><span>Bu cihazda saklanır</span></div><div class="pb">${inner}</div></div>`}
+function kitView(){
+  V.innerHTML=crumb('Araçlar','Çanta listem')+box('Deprem çantası kontrol listem',`<h1>Deprem çantası kontrol listem</h1><p class="lead">Çantanıza koyduklarınızı işaretleyin. Ayrıntılar için <a href="#deprem-cantasi">deprem çantası rehberine</a> bakın.</p><b id="kt"></b><div class="bar"><i id="kb"></i></div><ul class="chk" id="kl">${KIT.map((k,i)=>`<li><label><input type="checkbox" data-k="${i}"${kit[i]?' checked':''}>${k}</label></li>`).join('')}</ul><p><button class="btn" id="kr" type="button">Listeyi sıfırla</button></p>`);
+  const ui=()=>{const n=KIT.filter((_,i)=>kit[i]).length;document.getElementById('kt').textContent=n===KIT.length?'Çantanız hazır. Altı ay sonra tarihleri kontrol etmeyi unutmayın.':`${n} / ${KIT.length} malzeme hazır`;document.getElementById('kb').style.width=n/KIT.length*100+'%'};
+  document.getElementById('kl').onchange=e=>{kit[e.target.dataset.k]=e.target.checked;ls.set('kit',kit);ui()};
+  document.getElementById('kr').onclick=()=>{kit={};ls.set('kit',kit);kitView()};ui();
+}
+function suView(){V.innerHTML=crumb('Araçlar','Su hesaplayıcı')+box('Su hesaplayıcı',`<h1>Su hesaplayıcı</h1><p class="lead">Kişi başı günde yaklaşık 4 litre (içme ve temel temizlik) üzerinden hesaplanır. Ayrıntılar için <a href="#su-depolama">su depolama rehberine</a> bakın.</p>${calcHtml()}`);bindCalc()}
+function about(){V.innerHTML=crumb('Hakkında')+`<div class="post"><div class="ph"><span>Bu site hakkında</span></div><div class="pu"><b>Yönetim</b><div class="av">${icon('plan')}</div><span>Site yönetimi</span></div><div class="pb"><h1>Acil Durum Topluluğu nedir?</h1><p>Türkiye'de afetlere karşı bireysel ve ailece hazırlığı kolaylaştırmak için kurulan, sade ve ücretsiz bir bilgi sitesi.</p><h2>Yol haritası</h2><ol class="steps"><li>Rehber yazıları ve araçlar (şu an buradayız)</li><li>Sosyal medya ile topluluğu büyütmek</li><li>Soru-cevap ve bölgesel gruplar için topluluk forumu</li></ol><h2>İlkelerimiz</h2><ul><li>Korku değil, sakin ve uygulanabilir bilgi</li><li>Resmi kaynaklarla (AFAD, Kızılay) uyumlu içerik</li><li>Reklam ve satış baskısı olmadan tavsiye</li></ul></div></div>`}
+function route(){
+  const h=location.hash.slice(1)||'ana',g=byId(h);
+  if(g)guide(g);else if(h==='canta')kitView();else if(h==='su')suView();else if(h==='hakkinda')about();else home();
+  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
