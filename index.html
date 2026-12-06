@@ -91,6 +91,13 @@ aside{display:grid;gap:16px;align-content:start}
 .links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .links a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;font-weight:600}
 .links a:hover{border-color:var(--g)}.links small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.qmap circle{fill:#e30a17;fill-opacity:.55;stroke:#fff;stroke-width:1.5}.qmap circle.new{fill-opacity:.9}
+.qmap path{cursor:default}.qmap path:hover{fill:light-dark(#d8e8de,#22382b)}
+.qt{width:100%;border-collapse:collapse;font-size:15px}.qt th,.qt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}.qt th{font-size:13px;color:var(--mut)}
+.qt td.m{font:800 18px Archivo,sans-serif;white-space:nowrap}.qt td.t{white-space:nowrap;color:var(--mut)}
+.m4{color:#e30a17}.m3{color:var(--o)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.live i{width:10px;height:10px;border-radius:50%;background:#e30a17;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -98,7 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 <body>
 <header><div class="wrap top">
   <a class="brand" href="#ana"><svg width="80" height="41" viewBox="0 0 1100 560" aria-hidden="true"><rect width="1100" height="560" rx="110" fill="#fff"/><rect x="18" y="18" width="1064" height="524" rx="94" fill="#0f7a43"/><g transform="translate(77,-48.5) scale(.9)"><path d="M38,313 59,311 66,309 68,304 75,310 83,312 80,318 64,329 70,332 76,332 72,336 75,346 73,352 84,358 67,370 72,379 86,388 81,391 59,392 56,385 58,379 48,370 47,378 52,385 40,393 40,396 52,404 61,401 69,411 90,423 92,428 88,436 75,440 81,442 84,461 97,451 93,462 101,469 101,473 97,480 83,484 139,489 119,503 90,506 97,508 111,504 122,505 125,507 123,510 125,515 134,509 136,500 142,504 146,500 167,519 169,512 179,514 178,523 183,537 186,540 195,530 189,541 193,546 214,552 239,544 250,548 253,546 260,521 265,508 269,508 304,516 344,539 359,560 366,564 369,558 369,567 382,568 423,562 435,555 447,554 459,537 476,523 499,523 498,525 519,537 534,534 536,529 554,510 558,500 565,507 557,509 566,527 563,537 547,550 545,557 553,573 552,578 563,586 572,575 577,562 587,559 590,554 585,541 589,522 588,517 594,516 614,530 636,529 639,527 636,524 657,520 664,518 664,512 666,515 690,515 704,525 731,526 773,515 781,510 780,505 784,508 804,497 856,492 861,486 863,490 873,487 891,477 904,486 917,472 944,469 949,461 952,469 971,474 996,468 1003,489 1028,467 1018,457 1014,436 1003,437 1004,432 994,426 1004,399 994,387 984,345 971,331 962,336 964,332 983,326 994,319 996,303 1004,301 1011,305 989,286 961,285 944,282 950,279 952,274 945,260 951,245 947,228 931,217 935,214 922,210 897,186 889,190 887,201 862,194 834,199 825,212 823,210 784,231 779,237 776,235 763,238 726,231 720,232 716,237 715,233 710,233 679,243 668,241 659,249 662,240 646,232 629,233 613,230 607,223 588,213 581,221 572,219 564,211 557,193 552,190 534,196 527,202 527,194 513,184 507,167 502,166 482,174 468,174 468,184 464,173 416,170 395,178 393,184 388,179 370,185 357,195 359,197 326,210 316,224 318,228 301,227 296,235 298,228 268,218 265,221 265,216 239,224 242,219 220,213 204,213 199,224 210,235 217,233 215,240 243,245 220,251 222,247 187,254 188,257 197,257 202,263 198,266 138,263 120,265 112,272 116,266 102,254 83,255 63,267 45,284ZM46,233 58,238 82,238 79,246 56,255 48,274 88,243 103,239 128,218 138,219 146,213 146,216 182,225 196,221 202,211 159,185 155,186 153,155 128,156 110,144 102,147 100,155 99,149 91,149 68,160 68,164 78,172 79,191 63,198 61,217ZM129,252 136,260 144,256 142,255Z" fill="#fff"/><circle cx="365" cy="325" r="62" fill="#e30a17" stroke="#fff" stroke-width="10"/><circle cx="357" cy="325" r="32" fill="#fff"/><circle cx="365" cy="325" r="26" fill="#e30a17"/><polygon fill="#fff" points="387.0,325.0 396.7,321.9 396.7,311.7 402.7,319.9 412.3,316.8 406.3,325.0 412.3,333.2 402.7,330.1 396.7,338.3 396.7,328.1"/></g></svg>Acil Durum Topluluğu</a>
-  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#harita">İl haritası</a><a href="#canta">Çanta listem</a><a href="#hakkinda">Hakkında</a></nav>
+  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#harita">İl haritası</a><a href="#depremler">Canlı depremler</a><a href="#canta">Çanta listem</a><a href="#hakkinda">Hakkında</a></nav>
 </div></header>
 <main id="view"></main>
 <footer><div class="wrap">Rehberler genel bilgilendirme amaçlıdır; resmi yönlendirmeler için AFAD ve Kızılay kaynaklarını takip edin. Acil durumda 112'yi arayın.</div></footer>
@@ -290,10 +297,39 @@ function showIl(id){
    <li><a href="https://deprem.afad.gov.tr/last-earthquakes" target="_blank" rel="noopener">Son depremler<small>AFAD canlı deprem listesi</small></a></li></ul>
    <p class="small" style="margin:14px 0 0">Acil durumda <b>112</b>. İlinizdeki hazırlık için <a href="#aile-plani">aile afet planı</a> rehberine de bakın.</p>`;
 }
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let QT=null;
+const QURL='https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minlat=35.5&maxlat=42.5&minlon=25.5&maxlon=45.2&limit=60&orderby=time';
+const proj=(lon,lat)=>[23+(lon-25.67)/19.15*1005,144+(42.11-lat)/6.29*442];
+function qView(){
+  clearInterval(QT);
+  V.innerHTML=`<section class="band wrap"><div class="crumb"><a href="#ana">Ana sayfa</a> › Canlı depremler</div><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Türkiye ve çevresinde son depremler</h1><p class="live"><i></i><span id="qst">Veriler yükleniyor…</span></p>
+  <div class="mapgrid" style="margin-top:14px"><div><div class="map qmap" id="qmap"></div><p class="small">Kırmızı daireler son depremleri gösterir; daire büyüdükçe deprem büyüktür. Son 24 saattekiler daha koyu.</p></div>
+  <aside><div class="box sos"><b>112</b><p>Deprem anında: çök, kapan, tutun. Sarsıntı geçince güvenli alana çıkın.</p></div><div class="box"><h3>Resmi kaynaklar</h3><ul><li><a href="https://deprem.afad.gov.tr/last-earthquakes" target="_blank" rel="noopener">AFAD son depremler</a></li><li><a href="http://www.koeri.boun.edu.tr/scripts/lst0.asp" target="_blank" rel="noopener">Kandilli Rasathanesi</a></li></ul><p class="small" style="margin:8px 0 0">Bu sayfadaki veriler Avrupa-Akdeniz Sismoloji Merkezi (EMSC) kaynaklıdır ve 2 dakikada bir yenilenir. İlk değerler sonradan güncellenebilir; resmi açıklamalar için AFAD'ı takip edin.</p></div></aside></div>
+  <div style="overflow-x:auto;margin-top:20px"><table class="qt"><thead><tr><th>Büyüklük</th><th>Yer</th><th>Derinlik</th><th>Saat (TSİ)</th></tr></thead><tbody id="qrows"><tr><td colspan="4" class="small">Yükleniyor…</td></tr></tbody></table></div></section>`;
+  const go=d=>{ILLER=d;drawQ();loadQ();QT=setInterval(()=>{if(location.hash==='#depremler')loadQ();else clearInterval(QT)},120000)};
+  if(ILLER)go(ILLER);else fetch('iller.json').then(r=>r.json()).then(go).catch(()=>loadQ());
+}
+function drawQ(){const m=document.getElementById('qmap');if(!m)return;m.innerHTML=`<svg viewBox="15 135 1025 460" role="img" aria-label="Son depremlerin Türkiye haritası üzerinde konumları"><g id="qprov">${ILLER.map(c=>`<path d="${c.d}" data-n="${c.n}"><title>${c.n}</title></path>`).join('')}</g><g id="qdots"></g></svg>`}
+function ilOf(x,y){const pt=new DOMPoint(x,y);for(const p of document.querySelectorAll('#qprov path')){try{if(p.isPointInFill(pt))return p.dataset.n}catch(e){return ''}}return ''}
+const TRR={'TURKEY':'Türkiye','WESTERN TURKEY':'Batı Türkiye','EASTERN TURKEY':'Doğu Türkiye','CENTRAL TURKEY':'Orta Türkiye','AEGEAN SEA':'Ege Denizi','BLACK SEA':'Karadeniz','EASTERN MEDITERRANEAN SEA':'Doğu Akdeniz','CYPRUS REGION':'Kıbrıs bölgesi','GREECE':'Yunanistan','DODECANESE ISLANDS, GREECE':'Onikiadalar, Yunanistan','CRETE, GREECE':'Girit','SYRIA':'Suriye','IRAN-IRAQ BORDER REGION':'İran-Irak sınırı','NORTHWESTERN IRAN':'Kuzeybatı İran','ARMENIA':'Ermenistan','GEORGIA (SAK\'VELO)':'Gürcistan','BULGARIA':'Bulgaristan','SEA OF MARMARA':'Marmara Denizi','NORTHERN IRAQ':'Kuzey Irak'};
+function loadQ(){
+  fetch(QURL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(location.hash!=='#depremler')return;
+    const now=Date.now(),fs=(d.features||[]).map(f=>f.properties).filter(q=>typeof q.mag==='number');
+    const dots=document.getElementById('qdots');
+    const rows=fs.map(q=>{const [x,y]=proj(q.lon,q.lat);const il=ILLER&&dots?ilOf(x,y):'';const rg=String(q.flynn_region||'');const yer=il?il:(TRR[rg]||rg);const t=new Date(q.time);const age=now-t;
+      return {x,y,q,yer,t,age}});
+    if(dots)dots.innerHTML=rows.slice().reverse().map(r=>`<circle cx="${r.x.toFixed(1)}" cy="${r.y.toFixed(1)}" r="${(3+Math.max(0,r.q.mag)**1.6*1.6).toFixed(1)}" class="${r.age<864e5?'new':''}"><title>${esc(r.q.mag.toFixed(1))} · ${esc(r.yer)}</title></circle>`).join('');
+    const fmt=t=>t.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('qrows').innerHTML=rows.length?rows.map(r=>`<tr><td class="m ${r.q.mag>=4?'m4':r.q.mag>=3?'m3':''}">${esc(r.q.mag.toFixed(1))}</td><td>${esc(r.yer)}</td><td class="t">${esc(Math.round(r.q.depth))} km</td><td class="t">${esc(fmt(r.t))}</td></tr>`).join(''):'<tr><td colspan="4" class="small">Kayıt bulunamadı.</td></tr>';
+    document.getElementById('qst').textContent=`Canlı · ${rows.length} deprem · son güncelleme ${new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}`;
+  }).catch(()=>{const s=document.getElementById('qst');if(s)s.textContent='Veriler şu an alınamadı, birazdan tekrar denenecek.'});
+}
 function route(){
   const h=location.hash.slice(1)||'ana';const g=G.find(x=>x.id===h);
   if(h==='harita'||h.startsWith('il-')){const id=h.startsWith('il-')?h.slice(3):'';if(ILLER&&document.getElementById('map')&&id){showIl(id);return}mapView(id);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#harita');window.scrollTo(0,0);return}
-  if(g)guide(g);else if(h==='rehberler')list();else if(h==='canta')kitView();else if(h==='hakkinda')about();else home();
+  if(g)guide(g);else if(h==='rehberler')list();else if(h==='canta')kitView();else if(h==='depremler')qView();else if(h==='hakkinda')about();else home();
   for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h||(g&&a.getAttribute('href')==='#rehberler'));
   window.scrollTo(0,0);
 }
