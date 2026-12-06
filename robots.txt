@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://acildurumtoplulugu.github.io/sitemap.xml
