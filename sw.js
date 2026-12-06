@@ -1,5 +1,5 @@
 // Acil Durum Topluluğu - internetsiz kullanım için önbellek
-const C='adt-v21', T='adt-tiles';
+const C='adt-v22', T='adt-tiles';
 const FILES=['./','index.html','iller.json','logo.svg','favicon.svg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','en.html','ar.html','kitapcik.pdf','boyama.svg','faults.json','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','img/kanama.svg','img/kirik.svg','img/yanik.svg','img/kpr.svg','og-image.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!==T).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
@@ -10,8 +10,10 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
   if(u.origin===location.origin){
-    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res});
-    e.respondWith(timeout(net,4000).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||net.catch(()=>caches.match('index.html')))));
+    // Sayfa ve kod dosyaları tarayıcı önbelleğini atlayarak her seferinde sunucudan istenir
+    const nav=r.mode==='navigate'||/\/(index\.html)?$|\.(js|json|webmanifest)$/.test(u.pathname);
+    const net=fetch(r,nav?{cache:'no-store'}:{}).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res});
+    e.respondWith(timeout(net,nav?9000:4000).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||net.catch(()=>caches.match('index.html')))));
   }else if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res})));
   }else if(u.hostname==='tile.openstreetmap.org'){
