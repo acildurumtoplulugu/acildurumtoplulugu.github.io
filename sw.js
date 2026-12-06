@@ -1,5 +1,5 @@
 // Acil Durum Topluluğu - internetsiz kullanım için önbellek
-const C='adt-v12', T='adt-tiles';
+const C='adt-v13', T='adt-tiles';
 const FILES=['./','index.html','iller.json','logo.svg','favicon.svg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','en.html','ar.html','kitapcik.pdf','boyama.svg','faults.json','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','img/kanama.svg','img/kirik.svg','img/yanik.svg','img/kpr.svg','og-image.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!==T).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
