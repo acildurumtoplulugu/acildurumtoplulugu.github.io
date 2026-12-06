@@ -291,13 +291,12 @@ function showIl(id){
    <p class="small" style="margin:14px 0 0">Acil durumda <b>112</b>. İlinizdeki hazırlık için <a href="#aile-plani">aile afet planı</a> rehberine de bakın.</p>`;
 }
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScstIPSGvpli1qIxBN207Dr1dRr05UfJuF_buIgu2flkF5KLA/viewform?embedded=true';
-const GISCUS={repo:'acildurumtoplulugu/acildurumtoplulugu.github.io',repoId:'R_kgDOWIbgDQ',category:'General',categoryId:'DIC_kwDOWIbgDc4DMxcu'};
+const GISCUS={repo:'acildurumtoplulugu/acildurumtoplulugu.github.io',repoId:'',category:'General',categoryId:'DIC_kwDOWIbgDc4DMxcu'};
 function oneriler(){
-  V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › Öneriler</div><h1>Öneri ve yorumlar</h1><p class="lead">Siteyi birlikte geliştirelim. Eksik gördüğünüz bir konu, hatalı bir bilgi ya da yeni bir rehber fikri varsa yazın.</p>
+  V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › Öneriler</div><h1>Öneriler</h1><p class="lead">Siteyi birlikte geliştirelim. Eksik gördüğünüz bir konu, hatalı bir bilgi ya da yeni bir rehber fikri varsa yazın.</p>
    <h2>Bize özel öneri gönderin</h2><p>Giriş yapmanız gerekmez. Önerileriniz yalnızca site yönetimine ulaşır, sitede yayınlanmaz. Lütfen telefon, adres gibi kişisel bilgi yazmayın.</p>
    ${FORM_URL?`<iframe src="${FORM_URL}" title="Öneri formu" style="width:100%;min-height:720px;border:1px solid var(--line);border-radius:14px;background:#fff" loading="lazy">Yükleniyor…</iframe>`:'<div class="note">Öneri formu çok yakında burada olacak.</div>'}
-   <h2>Herkese açık yorumlar</h2><p>Buraya yazılan yorumlar herkes tarafından görülür. Yorum yazmak için ücretsiz bir GitHub hesabıyla giriş yapmanız gerekir. Saygılı olun; korku yayan, yanıltıcı ve kişisel veri içeren yorumlar kaldırılır.</p>
-   <div id="giscus">${GISCUS.repoId?'':'<div class="note">Yorum bölümü çok yakında açılacak.</div>'}</div></article>
+   </article>
    <aside><div class="box sos"><b>112</b><p>Acil durumda bu sayfayı değil 112'yi arayın.</p></div></aside></div>`;
   if(GISCUS.repoId){const sc=document.createElement('script');sc.src='https://giscus.app/client.js';const a={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,'data-category-id':GISCUS.categoryId,'data-mapping':'specific','data-term':'Öneriler','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'preferred_color_scheme','data-lang':'tr','data-loading':'lazy','crossorigin':'anonymous'};for(const k in a)sc.setAttribute(k,a[k]);sc.async=true;document.getElementById('giscus').appendChild(sc)}
 }
