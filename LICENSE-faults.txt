@@ -1,0 +1,2 @@
+faults.json: GEM Global Active Faults Database (Styron & Pagani, 2020), https://github.com/GEMScienceTools/gem-global-active-faults
+Lisans: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Türkiye ve çevresi için kırpılmış ve sadeleştirilmiştir.
