@@ -77,6 +77,7 @@ aside{display:grid;gap:16px;align-content:start}
 .small{font-size:14px;color:var(--mut)}
 .soon{background:var(--g);color:#fff;border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .soon h2{font-size:24px}.soon p{margin:4px 0 0;color:#dcefe4}
+.tw{overflow-x:auto;margin:12px 0}.tw table{border-collapse:collapse;min-width:280px;font-size:15px}.tw th,.tw td{border:1px solid var(--line);padding:6px 12px;text-align:left;white-space:nowrap}.tw th{background:var(--card)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -94,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 const IC={
  canta:'M5 8h14v12H5zM9 8V5h6v3M5 13h14',ev:'M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5',su:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
  gida:'M6 4v16M6 10h3V4M15 4c-2 0-3 3-3 6s1 4 3 4v6M15 4v16',plan:'M8 4h8v3H8zM6 6H5v15h14V6h-1M9 12h6M9 16h4',
- yardim:'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z',enerji:'M13 2 5 14h6l-1 8 8-12h-6z',alan:'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'
+ yardim:'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z',enerji:'M13 2 5 14h6l-1 8 8-12h-6z',telsiz:'M8 8h8v13H8zM10 8V3M10 12h4M10 15h4M10 18h4',alan:'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'
 };
 const G=[
  {id:'deprem-cantasi',i:'canta',t:'Deprem çantası nasıl hazırlanır?',s:'72 saat yetecek temel malzemeler ve çantayı nerede tutmalı.',m:6,
@@ -129,6 +130,19 @@ const G=[
   lead:'Afetten sonra elektrik günlerce gelmeyebilir. Küçük hazırlıklar telefonunuzu açık, evinizi aydınlık tutar.',
   body:`<ul><li>Her odada bir el feneri veya şarjlı LED lamba</li><li>Dolu tutulan powerbank; ihtiyaca göre taşınabilir güç istasyonu veya küçük güneş paneli</li><li>Pilli veya kurmalı el radyosu, resmi duyurular için</li><li>Kışın battaniye ve uyku tulumu</li><li>Buzdolabını gereksiz açmayın; kapalı tutulduğunda soğuğu saatlerce korur.</li></ul>
   <div class="note">Jeneratörü asla kapalı alanda, balkonda veya pencere önünde çalıştırmayın: karbonmonoksit zehirlenmesi öldürücüdür.</div>`},
+ {id:'telsiz-frekanslari',i:'telsiz',t:'Acil durumda telsiz ve frekanslar',s:'Lisanssız PMR446 kanalları, amatör telsiz acil frekansları ve ruhsat kuralları.',m:6,
+  lead:'Büyük afetlerde cep telefonu şebekesi çökebilir. Telsiz, şebekeye ihtiyaç duymadan haberleşmenin yoludur; ama hangi cihazın ruhsat gerektirdiğini bilmek şart.',
+  body:`<h2>1. Ruhsat gerektirmeyen: PMR446</h2><p>446,000–446,200 MHz bandında çalışan PMR446 el telsizleri, BTK'nın teknik ölçütlerine uyduğu sürece ruhsat ve frekans tahsisinden muaftır. Şartlar: en fazla <b>500 mW</b> güç, <b>yalnızca sökülemeyen (tümleşik) anten</b>, röle ve baz istasyonu yok. Menzil açık alanda birkaç kilometre, şehirde genellikle birkaç yüz metredir.</p>
+  <div class="note">Anteni sökülebilen, birkaç watt güçlü çift bantlı el telsizleri (sık satılan ucuz modeller dahil) PMR446 sayılmaz; bunlarla yayın yapmak ruhsat gerektirir.</div>
+  <p>Aile olarak önceden bir kanal ve yedek kanal belirleyin, cihazları şarjlı ve yedek pilli tutun.</p>
+  <div class="tw"><table><thead><tr><th>Kanal</th><th>Frekans (MHz)</th></tr></thead><tbody><tr><td>1</td><td>446.00625</td></tr><tr><td>2</td><td>446.01875</td></tr><tr><td>3</td><td>446.03125</td></tr><tr><td>4</td><td>446.04375</td></tr><tr><td>5</td><td>446.05625</td></tr><tr><td>6</td><td>446.06875</td></tr><tr><td>7</td><td>446.08125</td></tr><tr><td>8</td><td>446.09375</td></tr><tr><td>9</td><td>446.10625</td></tr><tr><td>10</td><td>446.11875</td></tr><tr><td>11</td><td>446.13125</td></tr><tr><td>12</td><td>446.14375</td></tr><tr><td>13</td><td>446.15625</td></tr><tr><td>14</td><td>446.16875</td></tr><tr><td>15</td><td>446.18125</td></tr><tr><td>16</td><td>446.19375</td></tr></tbody></table></div>
+  <h2>2. Amatör telsiz: belge gerekir</h2><p>Amatör bantlarda konuşmak için BTK'nın amatör telsizcilik sınavını geçip amatör telsizci belgesi almanız gerekir. Belgesiz yayın yasaktır ve gerçek acil haberleşmeyi engelleyebilir. Türkiye'de amatörlerin acil durum çalışmalarını büyük ölçüde TRAC (Türkiye Radyo Amatörleri Cemiyeti) ve yerel kulüpler yürütür; sınava hazırlık için şubelerine başvurabilirsiniz.</p>
+  <h2>3. Kısa dalga (HF) acil frekanslar</h2><div class="tw"><table><thead><tr><th>Bant</th><th>Frekans</th><th>Kaynak</th></tr></thead><tbody>
+  <tr><td>80 m</td><td>3,760 MHz</td><td>IARU 1. Bölge acil durum merkezi</td></tr><tr><td>40 m</td><td>7,110 MHz</td><td>IARU 1. Bölge acil durum merkezi</td></tr><tr><td>20 m</td><td>14,300 MHz</td><td>IARU 1. Bölge acil durum merkezi</td></tr><tr><td>17 m</td><td>18,160 MHz</td><td>IARU 1. Bölge acil durum merkezi</td></tr><tr><td>15 m</td><td>21,360 MHz</td><td>IARU 1. Bölge acil durum merkezi</td></tr>
+  <tr><td>80 m</td><td>3,777 MHz</td><td>TRAC acil ağ trafiğinin sık duyulduğu frekans</td></tr><tr><td>40 m</td><td>7,092 MHz</td><td>TRAC acil ağ trafiğinin sık duyulduğu frekans</td></tr></tbody></table></div>
+  <h2>4. VHF ve UHF (2 m ve 70 cm)</h2><p>IARU'ya göre VHF/UHF'de herkesin kullandığı ortak bir acil frekans yoktur; afetlerde genellikle bölgedeki amatör röleler ve yerel olarak belirlenen simpleks frekanslar kullanılır. Amatör bantlar 144–146 MHz (2 m) ve 430–440 MHz (70 cm) aralığındadır. Bölgenizdeki röle frekanslarını TRAC şubenizden ya da yerel amatör kulübünden öğrenip not edin.</p>
+  <div class="note">Gerçek bir acil durumda önce 112'yi deneyin. Denizcilik, havacılık ve kamu frekanslarında asla yayın yapmayın. Frekanslar zamanla değişebilir; son kontrol: Aralık 2026.</div>
+  <h2>Kaynaklar</h2><ul><li><a href="https://www.iaru-r1.org/index.php/emergency-communications/emergency-communications-frequencies">IARU 1. Bölge: acil haberleşme frekansları</a></li><li><a href="https://btk.gov.tr/en/frekans-tahsisinden-muaf-telsiz-cihaz-ve-sistemleri">BTK: frekans tahsisinden muaf telsiz cihazları</a></li><li><a href="https://www.udxf.nl/Turkish-Emergency-Nets.pdf">UDXF: Türk acil durum ağları (2024)</a></li><li><a href="https://trac.org.tr/">TRAC: Türkiye Radyo Amatörleri Cemiyeti</a></li></ul>`},
  {id:'toplanma-alani',i:'alan',t:'Toplanma alanınızı bulun',s:'En yakın acil toplanma alanını öğrenip yolunu prova edin.',m:2,
   lead:'Afetten sonra ilk bilgi ve yardım çoğunlukla toplanma alanlarında organize edilir.',
   body:`<ol class="steps"><li>e-Devlet'te AFAD'ın "Acil Toplanma Alanı Sorgulama" hizmetine girin.</li><li>Ev ve iş adresinize en yakın alanı not edin.</li><li>Aileyle bir gün yürüyerek gidin; yol üzerindeki riskli binaları ve alternatif yolları konuşun.</li><li>Alanı aile afet planınıza buluşma noktası olarak yazın.</li></ol>`}
