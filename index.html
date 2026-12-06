@@ -61,6 +61,7 @@ nav a:hover,nav a.on{background:#ffffff22}
 #alarm{background:#b91c1c;color:#fff;position:sticky;top:0;z-index:1000}
 .bigb.h{background:#1d4ed8}.bigb.s{background:#b91c1c}.bigb.mo{background:#334155}
 .fig{margin:8px 0 12px}.fig img{width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+article table{display:block;overflow-x:auto;max-width:100%}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .scene{width:100%;height:auto;display:block}
 .band{padding-block:clamp(28px,4vw,56px)}
@@ -163,6 +164,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 <script>
 {
 const IC={
+ kalp:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
  doga:'M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4',arac:'M3 16v-4l2-5h14l2 5v4zM3 12h18M7 16v2M17 16v2M7 14h.01M17 14h.01',
  canta:'M5 8h14v12H5zM9 8V5h6v3M5 13h14',ev:'M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5',su:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
  gida:'M6 4v16M6 10h3V4M15 4c-2 0-3 3-3 6s1 4 3 4v6M15 4v16',plan:'M8 4h8v3H8zM6 6H5v15h14V6h-1M9 12h6M9 16h4',
@@ -364,7 +366,7 @@ const G=[
   <h2>4. Temel yaşam desteği (kalp masajı, KPR)</h2><figure class="fig"><img src="img/kpr.svg" alt="Sırtüstü yatan kişinin göğüs ortasına üst üste konan ellerle bası yapılması çizimi" width="260" height="160" loading="lazy"></figure>
   <ol class="steps"><li>Omuzlarından hafifçe sarsıp yüksek sesle seslenin. Cevap yoksa <b>112’yi arayın</b> ve telefonu hoparlöre alın.</li><li>Başı hafifçe geriye eğip çenesini kaldırın; 10 saniye boyunca normal soluk alıp vermediğine bakın.</li><li>Normal solunum yoksa kişiyi sert bir zemine sırtüstü yatırın. Bir elinizin topuğunu göğsün ortasına koyun, diğer elinizi üstüne yerleştirin.</li><li>Kollarınız dik, <b>dakikada 100–120 hızla, 5–6 cm derinlikte 30 kez</b> bastırın; her basıdan sonra göğsün tamamen geri gelmesine izin verin.</li><li>Eğitimliyseniz 30 basıdan sonra 2 kurtarıcı soluk verin; değilseniz yalnızca kesintisiz göğüs basısına devam edin.</li><li>Yardım gelene, kişi uyanana ya da otomatik eksternal defibrilatör (OED) cihazı gelene kadar durmayın. OED’yi açın ve sesli komutlarını izleyin.</li></ol>
   <p class="small">Kaynaklar: Sağlık Bakanlığı İlk Yardım Yönetmeliği eğitim içerikleri, Avrupa Resüsitasyon Konseyi (ERC) temel yaşam desteği kılavuzu. Bu sayfanın bir sağlık çalışanınca gözden geçirilmesi önerilir.</p>`},
- {id:'gonulluluk-bagis',i:'mahalle',t:'Afet sonrası gönüllülük ve bağış',s:'Resmî kanallar, dolandırıcılıktan korunma ve doğru yardım yöntemleri.',m:5,
+ {id:'gonulluluk-bagis',i:'kalp',t:'Afet sonrası gönüllülük ve bağış',s:'Resmî kanallar, dolandırıcılıktan korunma ve doğru yardım yöntemleri.',m:5,
   lead:'Afetten sonra yardım etmek istemek çok değerli; ama plansız yardım bazen yardım ekiplerinin işini zorlaştırır. Doğru kanalı seçin.',
   body:`<h2>Gönüllü olmak</h2><ul><li><b>AFAD gönüllüsü:</b> e-Devlet üzerinden <a href="https://www.turkiye.gov.tr/afad-gonulluluk-basvurusu-ve-takibi" target="_blank" rel="noopener">AFAD Gönüllülük Başvurusu</a> yapılır. 18 yaşını doldurmuş olmak ve eğitimlere katılmak gerekir.</li><li><b>Kızılay gönüllüsü:</b> <a href="https://gonulluol.org/" target="_blank" rel="noopener">gonulluol.org</a> üzerinden başvurulur.</li><li>Eğitimi olmayan kişiler enkaz bölgesine kendi başına gitmemelidir; yol, yakıt ve barınma ihtiyacıyla ekiplerin yükünü artırabilir. Bulunduğunuz şehirde toplama, tasnif ve kan bağışı gibi işlere destek verin.</li></ul>
   <h2>Bağış yapmak</h2><ul><li><b>AFAD:</b> e-Devlet’teki <a href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-deprem-bagis-kampanyasi" target="_blank" rel="noopener">AFAD bağış hizmeti</a> ve <a href="https://www.afad.gov.tr" target="_blank" rel="noopener">afad.gov.tr</a>’de duyurulan resmî hesaplar.</li><li><b>Türk Kızılay:</b> <a href="https://bagis.kizilay.org.tr/tr" target="_blank" rel="noopener">bagis.kizilay.org.tr</a></li><li><b>Kan bağışı:</b> <a href="https://www.kanver.org" target="_blank" rel="noopener">kanver.org</a>’dan randevu alın ve bağış noktalarını görün. Afetten sonraki günlerde değil, sonraki haftalarda da kana ihtiyaç sürer.</li></ul>
