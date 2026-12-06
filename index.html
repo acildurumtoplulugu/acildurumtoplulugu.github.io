@@ -324,7 +324,7 @@ function loadQ(){
     const fmt=t=>t.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
     document.getElementById('qrows').innerHTML=rows.length?rows.map(r=>`<tr><td class="m ${r.q.mag>=4?'m4':r.q.mag>=3?'m3':''}">${esc(r.q.mag.toFixed(1))}</td><td>${esc(r.yer)}</td><td class="t">${esc(Math.round(r.q.depth))} km</td><td class="t">${esc(fmt(r.t))}</td></tr>`).join(''):'<tr><td colspan="4" class="small">Kayıt bulunamadı.</td></tr>';
     document.getElementById('qst').textContent=`Canlı · ${rows.length} deprem · son güncelleme ${new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}`;
-  }).catch(()=>{const s=document.getElementById('qst');if(s)s.textContent='Veriler şu an alınamadı, birazdan tekrar denenecek.'});
+  }).catch(()=>{const s=document.getElementById('qst');if(s){s.textContent='Veriler şu an alınamadı, birazdan tekrar denenecek.';setTimeout(()=>{if(location.hash==='#depremler')loadQ()},15000)}});
 }
 function route(){
   const h=location.hash.slice(1)||'ana';const g=G.find(x=>x.id===h);
