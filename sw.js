@@ -1,15 +1,21 @@
 // Acil Durum Topluluğu - internetsiz kullanım için önbellek
-const C='adt-v11';
-const FILES=['./','index.html','iller.json','logo.svg','favicon.svg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','en.html','ar.html','kitapcik.pdf','boyama.svg','faults.json','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css'];
+const C='adt-v12', T='adt-tiles';
+const FILES=['./','index.html','iller.json','logo.svg','favicon.svg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','en.html','ar.html','kitapcik.pdf','boyama.svg','faults.json','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','img/kanama.svg','img/kirik.svg','img/yanik.svg','img/kpr.svg','og-image.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!==T).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+// Ağ yavaşsa (4 sn) önbellekten aç: zayıf bağlantıda da hızlı çalışsın
+const timeout=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(no,ms);p.then(r=>{clearTimeout(t);ok(r)},e=>{clearTimeout(t);no(e)})});
+async function trimTiles(){const c=await caches.open(T);const k=await c.keys();for(let i=0;i<k.length-400;i++)await c.delete(k[i])}
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
   if(u.origin===location.origin){
-    // önce ağ, olmazsa önbellek: güncel içerik + internetsiz çalışma
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));
+    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res});
+    e.respondWith(timeout(net,4000).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||net.catch(()=>caches.match('index.html')))));
   }else if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res})));
+  }else if(u.hostname==='tile.openstreetmap.org'){
+    // Gezilen harita parçalarını sakla (en fazla 400): internetsiz de görünsün
+    e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(T).then(c=>c.put(r,cp)).then(trimTiles);return res})));
   }
 });
