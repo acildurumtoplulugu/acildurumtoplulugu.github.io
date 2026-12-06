@@ -9,6 +9,7 @@ from datetime import datetime, timezone, timedelta
 
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; AcilDurumToplulugu-haberler/1.0; +https://acildurumtoplulugu.github.io/)'}
 GN = 'https://news.google.com/rss/search?hl=tr&gl=TR&ceid=TR:tr&q='
+GNE = 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q='
 SOURCES = [
   # (bölge, etiket, url, dil, en fazla öğe, filtre)
   ('tr', 'AFAD ile ilgili haberler', GN + urllib.parse.quote('AFAD when:7d'), 'tr', 8, None),
@@ -19,7 +20,9 @@ SOURCES = [
   ('dunya', 'USGS önemli depremler', 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.atom', 'en', 6, None),
   ('dunya', 'ReliefWeb afet bildirimleri', 'https://reliefweb.int/disasters/rss.xml', 'en', 8, None),
   ('dunya', 'Dünya Sağlık Örgütü (WHO)', 'https://www.who.int/rss-feeds/news-english.xml', 'en', 5, 'who'),
-  ('dunya', 'ABD Afet Yönetimi (FEMA)', 'https://www.fema.gov/feeds/news.rss', 'en', 5, None),
+  ('dunya', 'ABD Afet Yönetimi (FEMA) haberleri', GNE + urllib.parse.quote('FEMA disaster when:7d'), 'en', 4, None),
+  ('dunya', 'Dünyadan hazırlık önerileri', GNE + urllib.parse.quote('"emergency preparedness" tips when:7d'), 'en', 5, None),
+  ('dunya', 'Japonya afet haberleri', GNE + urllib.parse.quote('Japan earthquake OR tsunami OR typhoon warning when:7d'), 'en', 4, None),
 ]
 WHO_KW = re.compile(r'outbreak|emergenc|disaster|earthquake|flood|cholera|epidemic|pandemic|heat|cyclone|crisis', re.I)
 
@@ -86,15 +89,16 @@ def main(path='haberler.json'):
         except Exception as e:
             report.append(f'HATA {label}: {e}'); continue
         n = 0
+        print('DEBUG', label, 'öğe:', len(ents), '|', (ents[0] if ents else {}))
         for e in ents:
             title = clean(e.get('title')); link = e.get('link')
             if not title or not link: continue
-            if flt == 'gdacs' and (e.get('alertlevel', '').lower() not in ('orange', 'red') and 'turkey' not in (title + e.get('country', '')).lower()): continue
+            if flt == 'gdacs' and e.get('alertlevel', '').lower() == 'green' and 'turkey' not in (title + e.get('country', '')).lower() and n >= 3: continue
             if flt == 'who' and not WHO_KW.search(title): continue
             d = pdate(e.get('pubDate') or e.get('published') or e.get('updated') or e.get('date')) or now
-            if now - d > timedelta(days=14): continue
+            if now - d > timedelta(days=21): continue
             src = label
-            if lang == 'tr' and e.get('source'):
+            if e.get('source') and 'news.google' in link:
                 src = e['source']; title = re.sub(r'\s+-\s+' + re.escape(e['source']) + r'$', '', title)
             it = {'b': reg, 'd': d.strftime('%Y-%m-%dT%H:%MZ'), 'u': link, 'k': src, 'e': label}
             if lang == 'tr':
