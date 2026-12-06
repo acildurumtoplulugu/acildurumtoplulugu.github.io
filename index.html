@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acil Durum Topluluğu</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f7a43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -98,6 +101,23 @@ aside{display:grid;gap:16px;align-content:start}
 .m4{color:#e30a17}.m3{color:var(--o)}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.live i{width:10px;height:10px;border-radius:50%;background:#e30a17;animation:pl 1.6s infinite}
 @keyframes pl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+.form{display:grid;gap:12px;max-width:760px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form input{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ptab{width:100%;border-collapse:collapse}.ptab th{font-size:13px;color:var(--mut);text-align:left;padding:4px}.ptab td{padding:3px}
+.ptab input{min-height:40px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn.g{background:var(--g);color:#fff}.btn.l{background:var(--card);border-color:var(--line);color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.num{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.num b{display:block;font:800 34px/1 Archivo,sans-serif;color:var(--g)}.num span{display:block;font-weight:700;margin-top:6px}.num small{color:var(--mut);font-size:14px}
+.num.e{background:var(--o);color:#fff;border:0}.num.e b{color:#fff}.num.e small{color:#fff}
+.res2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.res2 div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}.res2 b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:var(--g)}.res2 span{font-size:14px;color:var(--mut)}
+#printcard{display:none}
+@media print{header,footer,nav,aside,.noprint,.crumb{display:none!important}body{background:#fff;color:#000;font-size:12pt}#view>*:not(#printwrap){display:none}#printwrap .read{display:block;padding:0}#printcard{display:block}#printform{display:none}
+#printcard{border:2px solid #000;border-radius:10px;padding:14px}#printcard h2{margin:0 0 8px;font-size:18pt}#printcard table{width:100%;border-collapse:collapse}#printcard td,#printcard th{border:1px solid #000;padding:5px;font-size:11pt;text-align:left}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -105,7 +125,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 <body>
 <header><div class="wrap top">
   <a class="brand" href="#ana"><svg width="80" height="41" viewBox="0 0 1100 560" aria-hidden="true"><rect width="1100" height="560" rx="110" fill="#fff"/><rect x="18" y="18" width="1064" height="524" rx="94" fill="#0f7a43"/><g transform="translate(77,-48.5) scale(.9)"><path d="M38,313 59,311 66,309 68,304 75,310 83,312 80,318 64,329 70,332 76,332 72,336 75,346 73,352 84,358 67,370 72,379 86,388 81,391 59,392 56,385 58,379 48,370 47,378 52,385 40,393 40,396 52,404 61,401 69,411 90,423 92,428 88,436 75,440 81,442 84,461 97,451 93,462 101,469 101,473 97,480 83,484 139,489 119,503 90,506 97,508 111,504 122,505 125,507 123,510 125,515 134,509 136,500 142,504 146,500 167,519 169,512 179,514 178,523 183,537 186,540 195,530 189,541 193,546 214,552 239,544 250,548 253,546 260,521 265,508 269,508 304,516 344,539 359,560 366,564 369,558 369,567 382,568 423,562 435,555 447,554 459,537 476,523 499,523 498,525 519,537 534,534 536,529 554,510 558,500 565,507 557,509 566,527 563,537 547,550 545,557 553,573 552,578 563,586 572,575 577,562 587,559 590,554 585,541 589,522 588,517 594,516 614,530 636,529 639,527 636,524 657,520 664,518 664,512 666,515 690,515 704,525 731,526 773,515 781,510 780,505 784,508 804,497 856,492 861,486 863,490 873,487 891,477 904,486 917,472 944,469 949,461 952,469 971,474 996,468 1003,489 1028,467 1018,457 1014,436 1003,437 1004,432 994,426 1004,399 994,387 984,345 971,331 962,336 964,332 983,326 994,319 996,303 1004,301 1011,305 989,286 961,285 944,282 950,279 952,274 945,260 951,245 947,228 931,217 935,214 922,210 897,186 889,190 887,201 862,194 834,199 825,212 823,210 784,231 779,237 776,235 763,238 726,231 720,232 716,237 715,233 710,233 679,243 668,241 659,249 662,240 646,232 629,233 613,230 607,223 588,213 581,221 572,219 564,211 557,193 552,190 534,196 527,202 527,194 513,184 507,167 502,166 482,174 468,174 468,184 464,173 416,170 395,178 393,184 388,179 370,185 357,195 359,197 326,210 316,224 318,228 301,227 296,235 298,228 268,218 265,221 265,216 239,224 242,219 220,213 204,213 199,224 210,235 217,233 215,240 243,245 220,251 222,247 187,254 188,257 197,257 202,263 198,266 138,263 120,265 112,272 116,266 102,254 83,255 63,267 45,284ZM46,233 58,238 82,238 79,246 56,255 48,274 88,243 103,239 128,218 138,219 146,213 146,216 182,225 196,221 202,211 159,185 155,186 153,155 128,156 110,144 102,147 100,155 99,149 91,149 68,160 68,164 78,172 79,191 63,198 61,217ZM129,252 136,260 144,256 142,255Z" fill="#fff"/><circle cx="365" cy="325" r="62" fill="#e30a17" stroke="#fff" stroke-width="10"/><circle cx="357" cy="325" r="32" fill="#fff"/><circle cx="365" cy="325" r="26" fill="#e30a17"/><polygon fill="#fff" points="387.0,325.0 396.7,321.9 396.7,311.7 402.7,319.9 412.3,316.8 406.3,325.0 412.3,333.2 402.7,330.1 396.7,338.3 396.7,328.1"/></g></svg>Acil Durum Topluluğu</a>
-  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#harita">İl haritası</a><a href="#depremler">Canlı depremler</a><a href="#canta">Çanta listem</a><a href="#hakkinda">Hakkında</a></nav>
+  <nav id="nav"><a href="#ana">Ana sayfa</a><a href="#rehberler">Rehberler</a><a href="#harita">İl haritası</a><a href="#depremler">Canlı depremler</a><a href="#araclar">Araçlar</a><a href="#numaralar">Önemli numaralar</a><a href="#hakkinda">Hakkında</a></nav>
 </div></header>
 <main id="view"></main>
 <footer><div class="wrap">Rehberler genel bilgilendirme amaçlıdır; resmi yönlendirmeler için AFAD ve Kızılay kaynaklarını takip edin. Acil durumda 112'yi arayın.</div></footer>
@@ -208,6 +228,27 @@ const G=[
   <p class="small">Türkiye'de hangi sınıfın hangi bantları hangi güçle kullanabileceği Amatör Telsizcilik Yönetmeliği'nde belirlenir.</p>
   <div class="note">Gerçek bir acil durumda önce 112'yi deneyin. Denizcilik, havacılık ve kamu frekanslarında asla yayın yapmayın. Frekanslar zamanla değişebilir; son kontrol: Aralık 2026.</div>
   <h2>Kaynaklar</h2><ul><li><a href="https://www.iaru-r1.org/index.php/emergency-communications/emergency-communications-frequencies">IARU 1. Bölge: acil haberleşme frekansları</a></li><li><a href="https://btk.gov.tr/en/frekans-tahsisinden-muaf-telsiz-cihaz-ve-sistemleri">BTK: frekans tahsisinden muaf telsiz cihazları</a></li><li><a href="https://www.udxf.nl/Turkish-Emergency-Nets.pdf">UDXF: Türk acil durum ağları (2024)</a></li><li><a href="https://btk.gov.tr/en/amateur-radio">BTK: amatör telsizcilik</a></li><li><a href="https://www.irts.ie/dnloads/IARU-R1-Bandplan-VHF-UHF.pdf">IARU 1. Bölge VHF/UHF bant planı</a></li><li><a href="https://trac.org.tr/">TRAC: Türkiye Radyo Amatörleri Cemiyeti</a></li></ul>`},
+ {id:'sel',i:'su',t:'Sel ve su baskınına hazırlık',s:'Sel riski, erken uyarı, ev önlemleri ve su basarken yapılacaklar.',m:4,
+  lead:'Türkiye’de seller özellikle Karadeniz, Batı Akdeniz ve büyük şehirlerin dere yataklarında can kaybına yol açıyor. Selde ölümlerin çoğu araç içinde ve suya girerken yaşanıyor.',
+  body:`<h2>Önceden</h2><ul><li>Evinizin dere yatağında, alçak bir bölgede ya da bodrum katta olup olmadığını öğrenin.</li><li>Meteoroloji uyarılarını (MGM sarı, turuncu, kırmızı kodlar) takip edin.</li><li>Belgelerinizi ve değerli eşyalarınızı su geçirmez poşette, üst katlarda saklayın.</li><li>Bodrum ve zemin katta yaşıyorsanız ev dışında gidebileceğiniz yüksek bir yer belirleyin.</li></ul>
+  <h2>Su yükselirken</h2><ol class="steps"><li>Yetkililer tahliye dediğinde beklemeden çıkın.</li><li>Elektrik ve doğalgazı ana vanadan kapatın, ıslak elle elektrikli cihaza dokunmayın.</li><li>Bodrum ve alt katları terk edip üst katlara ya da yüksek bir yere çıkın.</li><li>Akan suya yürüyerek ya da araçla girmeyin: diz boyu akıntı bir yetişkini, yarım metre su bir arabayı sürükleyebilir.</li><li>Araçtayken su yükselirse aracı terk edip yüksek bir yere çıkın.</li></ol>
+  <h2>Sonrasında</h2><ul><li>Sel suyuna temas etmeyin; kanalizasyon ve kimyasal içerebilir.</li><li>Şebeke suyunu yetkililer güvenli diyene kadar kaynatmadan içmeyin.</li><li>Islanan elektrik tesisatını uzmana kontrol ettirmeden açmayın.</li></ul>`},
+ {id:'orman-yangini',i:'enerji',t:'Orman yangınlarına karşı hazırlık',s:'Yangın riski olan bölgelerde ev çevresi, tahliye ve duman.',m:4,
+  lead:'Yaz aylarında Ege ve Akdeniz kıyılarında orman yangınları yerleşim yerlerine çok hızlı ulaşabiliyor. Erken ayrılmak hayat kurtarır.',
+  body:`<h2>Önceden</h2><ul><li>Evin çevresindeki kuru otları, çalıları ve yanıcı malzemeleri temizleyin.</li><li>Bahçe hortumu ve kovaların erişilebilir olduğundan emin olun.</li><li>Köyünüzün ya da sitenizin tahliye yollarını ve alternatif çıkışları öğrenin.</li><li>Ormanlık alanda ateş yakmayın, cam ve sigara izmariti atmayın.</li></ul>
+  <h2>Yangın yaklaşırken</h2><ol class="steps"><li>Yangını gördüğünüzde 112'yi arayın.</li><li>Tahliye istendiğinde ya da duman yaklaşıyorsa beklemeden ayrılın; araç camlarını kapatın, farları açın.</li><li>Pamuklu, uzun kollu giysiler giyin; ıslak bezle ağzınızı ve burnunuzu kapatın.</li><li>Yangının yönüne ve rüzgâra karşı değil, yanlara ve yangından uzağa gidin.</li><li>Kaçamıyorsanız yanıcı malzemesi az, açık bir alana ya da taş bir binaya sığının.</li></ol>
+  <div class="note">Yangın söndürme uçak ve helikopterlerinin çalıştığı yerlerde dron uçurmayın; yolları ve su kaynaklarını kapatmayın.</div>`},
+ {id:'kis-firtinasi',i:'ev',t:'Kar, tipi ve şiddetli soğuk',s:'Yol kapanmaları, elektrik kesintisi, soba zehirlenmesi ve donma.',m:4,
+  lead:'Doğu ve İç Anadolu’da kar ve tipi köyleri günlerce kapatabiliyor; şehirlerde ise asıl tehlike soba ve şofben kaynaklı karbonmonoksit zehirlenmesi.',
+  body:`<h2>Evde</h2><ul><li>En az bir haftalık gıda, su, ilaç ve yakıt stoğu bulundurun.</li><li>Soba ve kombi bacalarını her kış öncesi temizletin; yatak odasında soba yakmayın.</li><li>Karbonmonoksit dedektörü takın; baş ağrısı, bulantı ve uyku hali varsa hemen evi havalandırıp dışarı çıkın ve 112'yi arayın.</li><li>Su borularını yalıtın, uzun kesintilere karşı battaniye ve uyku tulumu bulundurun.</li></ul>
+  <h2>Yolda</h2><ul><li>Kış lastiği, zincir, kürek, battaniye, su ve atıştırmalık bulundurun; depoyu yarıdan fazla dolu tutun.</li><li>Yollar kapalıyken yola çıkmayın; Karayolları yol durumu bilgisini kontrol edin.</li><li>Kar içinde mahsur kalırsanız araçta kalın, egzozun kar ile tıkanmadığından emin olun ve motoru saatte en fazla 10–15 dakika çalıştırıp camı hafif aralayın.</li></ul>
+  <h2>Donma ve hipotermi</h2><p>Titreme, konuşma bozukluğu ve uyuşukluk hipotermi belirtisidir. Kişiyi sıcak ve kuru bir ortama alın, ıslak giysileri değiştirin, battaniyeye sarın; bilinçliyse ılık ve şekerli içecek verin. Donmuş bölgeyi ovmayın ve doğrudan ateşe tutmayın; 112'yi arayın.</p>`},
+ {id:'kbrn',i:'yardim',t:'Kimyasal, biyolojik ve nükleer tehlikeler (KBRN)',s:'Kimyasal sızıntı, radyasyon ve salgın durumlarında içeride kal ve korun.',m:4,
+  lead:'Endüstriyel kaza, tehlikeli madde taşıyan araç kazası, nükleer santral kazası ya da salgın gibi KBRN olaylarında temel kural genellikle aynıdır: içeri gir, içeride kal, haberleri takip et.',
+  body:`<h2>Kimyasal sızıntı ya da radyasyon uyarısında</h2><ol class="steps"><li>Hemen sağlam bir binaya girin, kapı ve pencereleri kapatın.</li><li>Klima ve havalandırmayı kapatın; mümkünse penceresi az, iç kısımdaki bir odaya geçin.</li><li>Dışarıdan geldiyseniz dış giysilerinizi çıkarıp poşetleyin, bol su ve sabunla duş alın.</li><li>Resmi duyuruları (AFAD, valilik, radyo ve televizyon) takip edin; tahliye denmedikçe dışarı çıkmayın.</li><li>Gözünüz, cildiniz veya solunumunuz etkilendiyse 112'yi arayın.</li></ol>
+  <div class="note">İyot tabletini yalnızca yetkililer söylerse ve söylenen dozda kullanın. Rastgele kullanımı tiroid için zararlıdır ve radyasyonun diğer etkilerine karşı korumaz.</div>
+  <h2>Salgın hastalıkta</h2><ul><li>Ellerinizi sık sık sabunla en az 20 saniye yıkayın, maske ve el antiseptiği bulundurun.</li><li>Hastalandığınızda evde kalın ve Sağlık Bakanlığı önerilerini izleyin (Sağlık danışma hattı: 184).</li><li>En az iki haftalık gıda ve düzenli ilaç stoğu bulundurun.</li></ul>
+  <h2>Tehlikeli madde kazası gördüğünüzde</h2><p>Turuncu tehlike levhalı bir araç kazasına yaklaşmayın, rüzgârın geldiği yönde ve uzakta durun, 112'yi arayıp levhadaki numaraları bildirin.</p>`},
  {id:'toplanma-alani',i:'alan',t:'Toplanma alanınızı bulun',s:'En yakın acil toplanma alanını öğrenip yolunu prova edin.',m:2,
   lead:'Afetten sonra ilk bilgi ve yardım çoğunlukla toplanma alanlarında organize edilir.',
   body:`<ol class="steps"><li>e-Devlet'te AFAD'ın "Acil Toplanma Alanı Sorgulama" hizmetine girin.</li><li>Ev ve iş adresinize en yakın alanı not edin.</li><li>Aileyle bir gün yürüyerek gidin; yol üzerindeki riskli binaları ve alternatif yolları konuşun.</li><li>Alanı aile afet planınıza buluşma noktası olarak yazın.</li></ol>`}
@@ -236,7 +277,7 @@ const SCENE=`<svg class="scene" viewBox="0 0 520 360" role="img" aria-label="Top
  <g><rect x="410" y="270" width="34" height="30" rx="6" fill="#f26a1b"/><rect x="420" y="262" width="14" height="10" rx="3" fill="none" stroke="#f26a1b" stroke-width="4"/><rect x="410" y="282" width="34" height="4" fill="#c9540f"/></g>
 </svg>`;
 function home(){
-  V.innerHTML=`<section class="hero"><div class="wrap hg"><div><h1>Afete hazırlık, panik değil plan işidir</h1><p>Türkiye'de yaşayanlar için deprem, sel ve uzun kesintilere karşı adım adım, sade ve uygulanabilir rehberler.</p><div class="btns"><a class="btn o" href="#deprem-cantasi">Deprem çantasıyla başla</a><a class="btn w" href="#canta">Çanta listemi aç</a><a class="btn w" href="#harita">İlimin bilgileri</a></div></div>${SCENE}</div></section>
+  V.innerHTML=`<section class="hero"><div class="wrap hg"><div><h1>Afete hazırlık, panik değil plan işidir</h1><p>Türkiye'de yaşayanlar için deprem, sel ve uzun kesintilere karşı adım adım, sade ve uygulanabilir rehberler.</p><div class="btns"><a class="btn o" href="#deprem-cantasi">Deprem çantasıyla başla</a><a class="btn w" href="#araclar">Araçlar</a><a class="btn w" href="#harita">İlimin bilgileri</a></div></div>${SCENE}</div></section>
   <section class="band wrap sec"><h2>Rehberler</h2><p>Her biri birkaç dakikada okunur ve bir hafta sonunda uygulanabilir.</p>${cards(G)}</section>
   <section class="band facts"><div class="wrap fg"><div><b>112</b><span>Ambulans, itfaiye, polis ve jandarma için tek acil numara</span></div><div><b>4 litre</b><span>Kişi başı günlük su ihtiyacı için yaygın öneri</span></div><div><b>72 saat</b><span>Çantanızın sizi idare etmesi gereken en kısa süre</span></div></div></section>
   <section class="band wrap"><div class="soon"><div><h2>Topluluk forumu yakında</h2><p>Soru sormak, deneyim paylaşmak ve bölgenizdeki hazırlıklı insanlarla tanışmak için.</p></div><a class="btn w" href="#hakkinda">Ne zaman açılacak?</a></div></section>`;
@@ -263,9 +304,12 @@ function kitView(){
   document.getElementById('kr').onclick=()=>{kit={};ls.set('kit',kit);kitView()};
   ui();bindCalc();
 }
-function about(){V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › Hakkında</div><h1>Bu site hakkında</h1><p class="lead">Acil Durum Topluluğu, Türkiye'de afetlere karşı bireysel ve ailece hazırlığı kolaylaştırmak için kuruluyor.</p>
-  <h2>Yol haritası</h2><ol class="steps"><li>Rehber yazıları ve araçlar (şu an buradayız)</li><li>Sosyal medya ile topluluğu büyütmek</li><li>Soru-cevap ve bölgesel gruplar için topluluk forumu</li></ol>
-  <h2>İlkelerimiz</h2><ul><li>Korku değil, sakin ve uygulanabilir bilgi</li><li>Resmi kaynaklarla (AFAD, Kızılay) uyumlu içerik</li><li>Reklam ve satış baskısı olmadan tavsiye</li></ul></article><aside><div class="box sos"><b>112</b><p>Acil durumda tek numara.</p></div></aside></div>`}
+function about(){V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › Hakkında</div><h1>Hakkında</h1><p class="lead">Acil Durum Topluluğu, Türkiye'de afetlere karşı bireysel ve ailece hazırlığı kolaylaştırmak için kurulmuş, ücretsiz ve reklamsız bir gönüllü bilgi sitesidir.</p>
+  <h2>İlkelerimiz</h2><ul><li>Korku değil, sakin ve uygulanabilir bilgi</li><li>Resmi kaynaklarla (AFAD, Kızılay, Sağlık Bakanlığı) uyumlu içerik</li><li>Reklam ve satış baskısı olmadan tavsiye</li></ul>
+  <h2>Sorumluluk reddi</h2><p>Sitedeki rehberler genel bilgilendirme amaçlıdır; tıbbi, hukuki veya mühendislik danışmanlığı yerine geçmez. Acil durumlarda 112'yi arayın ve resmi kurumların talimatlarına uyun. Bilgileri güncel tutmaya çalışıyoruz, ancak hata veya eksiklik olabilir.</p>
+  <h2>Kişisel verilerin korunması (KVKK)</h2><ul><li><b>Üyelik ve form yoktur.</b> Sitede adınızı, e-postanızı veya telefonunuzu isteyen bir alan bulunmaz.</li><li><b>Cihazınızda kalan bilgiler:</b> Çanta listesi, hesaplayıcı ve aile acil durum kartına girdiğiniz bilgiler yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur, sunucuya gönderilmez. Tarayıcı verilerini sildiğinizde silinir.</li><li><b>Ziyaret istatistiği:</b> Kaç kişinin siteyi ziyaret ettiğini görmek için çerez kullanmayan GoatCounter hizmetini kullanıyoruz. Bu hizmet kimliğinizi belirleyecek bilgi toplamaz ve IP adresinizi saklamaz.</li><li><b>Üçüncü taraf hizmetler:</b> Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts'tan, canlı deprem verileri EMSC'den yüklenir. Bu hizmetler teknik olarak IP adresinizi görebilir ve kendi gizlilik politikalarına tabidir.</li><li><b>Çerez:</b> Site çerez kullanmaz.</li></ul>
+  <h2>Yasal bilgiler ve iletişim</h2><p>Bu site 5651 sayılı Kanun kapsamında içerik sağlayıcı olarak yayın yapar. Hak ihlali bildirimleri ve içerikle ilgili talepler için iletişim adresi: <span id="iletisim">yakında eklenecek</span>.</p>
+  <p class="small">İl sınırları verisi: turkey-map-react (MIT lisansı). Deprem verisi: EMSC. Son güncelleme: Aralık 2026.</p></article><aside><div class="box sos"><b>112</b><p>Acil durumda tek numara.</p></div></aside></div>`}
 let ILLER=null;
 function mapView(sel){
   V.innerHTML=`<section class="band wrap"><div class="crumb"><a href="#ana">Ana sayfa</a> › İl haritası</div><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">İl il afet bilgileri</h1><p class="small" style="font-size:17px;margin:0 0 20px">Haritada ilinize tıklayın: AFAD il müdürlüğü, toplanma alanı sorgulama ve deprem tehlike bilgilerine tek yerden ulaşın.</p>
@@ -326,10 +370,65 @@ function loadQ(){
     document.getElementById('qst').textContent=`Canlı · ${rows.length} deprem · son güncelleme ${new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}`;
   }).catch(()=>{const s=document.getElementById('qst');if(s){s.textContent='Veriler şu an alınamadı, birazdan tekrar denenecek.';setTimeout(()=>{if(location.hash==='#depremler')loadQ()},15000)}});
 }
+const NUMS=[
+ ['112','Acil Çağrı Merkezi','Ambulans, itfaiye, polis, jandarma, sahil güvenlik, orman yangını ve AFAD: hepsi tek numarada.',1],
+ ['114','Ulusal Zehir Danışma Merkezi','Zehirlenme şüphesinde 7/24 danışma'],
+ ['184','Sağlık Bakanlığı Danışma (SABİM)','Sağlık hizmetleriyle ilgili bilgi ve şikâyet'],
+ ['187','Doğalgaz arıza','Gaz kokusu ve kaçağı ihbarı'],
+ ['186','Elektrik arıza','Kesinti ve arıza bildirimi'],
+ ['185','Su arıza','Şebeke suyu arıza ve kesinti'],
+ ['153','Belediye (Alo Zabıta)','Belediye hizmetleri ve şikâyetler'],
+ ['183','Aile ve Sosyal Hizmetler','Kadın, çocuk, yaşlı ve engelli sosyal destek'],
+ ['144','Alo Sosyal Yardım','Sosyal yardım başvuru ve bilgi'],
+ ['182','MHRS','Hastane randevusu']
+];
+function numView(){V.innerHTML=`<section class="band wrap"><div class="crumb"><a href="#ana">Ana sayfa</a> › Önemli numaralar</div><h1 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:8px">Önemli telefon numaraları</h1><p class="small" style="font-size:17px;margin:0 0 20px">Bu listeyi yazdırıp buzdolabına asın ya da telefonunuza kaydedin. Hayati tehlikede tek numara: 112.</p>
+ <div class="nums">${NUMS.map(n=>`<div class="num${n[3]?' e':''}"><b>${n[0]}</b><span>${n[1]}</span><small>${n[2]}</small></div>`).join('')}</div>
+ <p class="small" style="margin-top:16px">2021'den beri 110, 155, 156, 158, 177 ve 122 numaraları 112 Acil Çağrı Merkezi'nde birleştirildi. Ücretsiz numaralar, hattınız aramaya kapalı olsa bile aranabilir. Son kontrol: Aralık 2026.</p>
+ <div class="btnrow noprint"><button class="btn g" type="button" onclick="window.print()">Listeyi yazdır</button></div></section>`}
+function toolsView(){V.innerHTML=`<section class="band wrap sec"><div class="crumb"><a href="#ana">Ana sayfa</a> › Araçlar</div><h2>Hazırlık araçları</h2><p>Bilgileriniz yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.</p>
+ <div class="grid"><a class="card" href="#canta">${icon('canta')}<div><h3>Deprem çantası listem</h3><p>Çantanıza koyduklarınızı işaretleyin.</p></div><small>Kontrol listesi</small></a>
+ <a class="card" href="#stok">${icon('gida')}<div><h3>Su ve gıda stoğu hesaplayıcı</h3><p>Kişi ve gün sayısına göre ne kadar su ve yiyecek gerekir?</p></div><small>Hesaplayıcı</small></a>
+ <a class="card" href="#aile-karti">${icon('plan')}<div><h3>Aile acil durum kartı</h3><p>Buluşma noktaları, telefonlar ve kan grupları tek kartta; yazdırın.</p></div><small>Yazdırılabilir</small></a></div></section>`}
+function stokView(){
+ V.innerHTML=`<div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › <a href="#araclar">Araçlar</a> › Stok hesaplayıcı</div><h1>Su ve gıda stoğu hesaplayıcı</h1><p class="lead">Kişi ve gün sayısını girin; kişi başı günde yaklaşık 4 litre su ve 2000 kalori üzerinden örnek bir alışveriş listesi çıkaralım.</p>
+ <div class="calc" style="max-width:420px"><label for="sp">Kişi sayısı<input id="sp" type="number" min="1" max="20" value="${calc.p}"></label><label for="sd">Gün<input id="sd" type="number" min="1" max="60" value="${Math.max(calc.d,3)}"></label></div>
+ <div class="res2" id="sres"></div>
+ <h2>Örnek günlük plan (kişi başı)</h2><ul><li>150 g kuru tahıl: bulgur, pirinç, makarna (yaklaşık 530 kalori)</li><li>1 kutu konserve baklagil, et veya balık (yaklaşık 350 kalori)</li><li>50 g kuruyemiş veya fıstık ezmesi (yaklaşık 300 kalori)</li><li>50 g kuru meyve veya pekmez/bal (yaklaşık 150 kalori)</li><li>1 paket bisküvi veya kraker (yaklaşık 450 kalori)</li><li>Süt tozu veya uzun ömürlü süt (yaklaşık 200 kalori)</li></ul>
+ <div class="note">Bebek maması, özel diyet, kronik hastalık ve evcil hayvan ihtiyaçlarını ayrıca ekleyin. Kuru tahıl için su ve ocak gerekir; pişirmeden yenebilecek gıdaları da bulundurun.</div></article>
+ <aside><div class="box"><h3>İlgili rehberler</h3><ul><li><a href="#su-depolama">Su depolama</a></li><li><a href="#gida-stogu">Uzun ömürlü gıda stoğu</a></li><li><a href="#canta">Çanta listem</a></li></ul></div></aside></div>`;
+ const p=document.getElementById('sp'),d=document.getElementById('sd');
+ const up=()=>{const P=Math.max(1,Math.min(20,+p.value||1)),Dd=Math.max(1,Math.min(60,+d.value||1));calc={p:P,d:Dd};ls.set('calc',calc);const n=P*Dd;
+  const it=[[n*4+' L','su'],[Math.ceil(n*5/5)+'',"5 L'lik damacana"],[(n*0.15).toFixed(1)+' kg','kuru tahıl'],[n+' kutu','konserve'],[(n*0.05).toFixed(1)+' kg','kuruyemiş'],[(n*0.05).toFixed(1)+' kg','kuru meyve, bal'],[n+' paket','bisküvi, kraker'],[Math.round(n*2000).toLocaleString('tr-TR'),'toplam kalori']];
+  it[1][0]=String(Math.ceil(n*4/5));
+  document.getElementById('sres').innerHTML=it.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')};
+ p.oninput=d.oninput=up;up();
+}
+const AK=['aile','b1','b2','ta','dk','dt'];
+function akView(){
+ const a=ls.get('aile',{}),pp=a.pp||[];const v=k=>esc(a[k]||'');
+ const rows=[0,1,2,3,4,5].map(i=>{const r=pp[i]||{};return `<tr><td><input data-r="${i}" data-f="n" value="${esc(r.n||'')}" aria-label="Ad soyad ${i+1}"></td><td><input data-r="${i}" data-f="t" value="${esc(r.t||'')}" inputmode="tel" aria-label="Telefon ${i+1}"></td><td><input data-r="${i}" data-f="k" value="${esc(r.k||'')}" aria-label="Kan grubu ${i+1}" style="max-width:90px"></td><td><input data-r="${i}" data-f="s" value="${esc(r.s||'')}" aria-label="İlaç ve alerji ${i+1}"></td></tr>`}).join('');
+ V.innerHTML=`<div id="printwrap"><div class="wrap read"><article><div class="crumb"><a href="#ana">Ana sayfa</a> › <a href="#araclar">Araçlar</a> › Aile acil durum kartı</div><h1 class="noprint">Aile acil durum kartı</h1><p class="lead noprint">Bilgileri doldurun, kart yazdırılmaya hazır olsun. Yazdıklarınız yalnızca bu cihazda saklanır, hiçbir yere gönderilmez. Kartı çantanıza, cüzdanınıza ve buzdolabına koyun.</p>
+ <form class="form" id="printform" autocomplete="off"><label>Aile adı<input data-k="aile" value="${v('aile')}"></label>
+ <div class="fg2"><label>Ev dışında buluşma noktası<input data-k="b1" value="${v('b1')}"></label><label>Mahalle dışında ikinci buluşma noktası<input data-k="b2" value="${v('b2')}"></label></div>
+ <label>En yakın toplanma alanı<input data-k="ta" value="${v('ta')}"></label>
+ <div class="fg2"><label>Şehir dışındaki iletişim kişisi<input data-k="dk" value="${v('dk')}"></label><label>Onun telefonu<input data-k="dt" value="${v('dt')}" inputmode="tel"></label></div>
+ <div style="overflow-x:auto"><table class="ptab"><thead><tr><th>Ad soyad</th><th>Telefon</th><th>Kan grubu</th><th>İlaç / alerji</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="btnrow"><button class="btn g" type="button" id="akp">Kartı yazdır</button><button class="btn l" type="button" id="akc">Formu temizle</button></div>
+ <p class="small" id="aks"></p></form>
+ <div id="printcard"></div></article><aside><div class="box"><h3>İlgili</h3><ul><li><a href="#aile-plani">Aile afet planı rehberi</a></li><li><a href="#toplanma-alani">Toplanma alanını bul</a></li><li><a href="#numaralar">Önemli numaralar</a></li></ul></div></aside></div></div>`;
+ const f=document.getElementById('printform');
+ const read=()=>{const o={pp:[]};for(const i of f.querySelectorAll('[data-k]'))o[i.dataset.k]=i.value;for(const i of f.querySelectorAll('[data-r]')){const r=+i.dataset.r;o.pp[r]=o.pp[r]||{};o.pp[r][i.dataset.f]=i.value}return o};
+ const card=o=>{const pr=(o.pp||[]).filter(r=>r&&(r.n||r.t));document.getElementById('printcard').innerHTML=`<h2>${esc(o.aile||'Ailemiz')} · Acil durum kartı</h2><table><tr><th>Buluşma noktası</th><td>${esc(o.b1||'')}</td></tr><tr><th>İkinci buluşma noktası</th><td>${esc(o.b2||'')}</td></tr><tr><th>Toplanma alanı</th><td>${esc(o.ta||'')}</td></tr><tr><th>Şehir dışı iletişim</th><td>${esc(o.dk||'')} ${esc(o.dt||'')}</td></tr></table><br><table><tr><th>Ad soyad</th><th>Telefon</th><th>Kan grubu</th><th>İlaç / alerji</th></tr>${pr.map(r=>`<tr><td>${esc(r.n||'')}</td><td>${esc(r.t||'')}</td><td>${esc(r.k||'')}</td><td>${esc(r.s||'')}</td></tr>`).join('')}</table><p><b>Acil: 112</b> · Zehir danışma: 114 · Doğalgaz: 187 · Elektrik: 186 · Su: 185</p>`};
+ f.oninput=()=>{const o=read();ls.set('aile',o);card(o);document.getElementById('aks').textContent='Kaydedildi (bu cihazda).'};
+ document.getElementById('akp').onclick=()=>{card(read());window.print()};
+ document.getElementById('akc').onclick=()=>{ls.set('aile',{});akView()};
+ card(read());
+}
 function route(){
   const h=location.hash.slice(1)||'ana';const g=G.find(x=>x.id===h);
   if(h==='harita'||h.startsWith('il-')){const id=h.startsWith('il-')?h.slice(3):'';if(ILLER&&document.getElementById('map')&&id){showIl(id);return}mapView(id);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#harita');window.scrollTo(0,0);return}
-  if(g)guide(g);else if(h==='rehberler')list();else if(h==='canta')kitView();else if(h==='depremler')qView();else if(h==='hakkinda')about();else home();
+  if(g)guide(g);else if(h==='rehberler')list();else if(h==='canta')kitView();else if(h==='depremler')qView();else if(h==='numaralar')numView();else if(h==='araclar')toolsView();else if(h==='stok')stokView();else if(h==='aile-karti')akView();else if(h==='hakkinda')about();else home();
   for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h||(g&&a.getAttribute('href')==='#rehberler'));
   window.scrollTo(0,0);
 }
@@ -338,5 +437,6 @@ window.addEventListener('hashchange',route);route();
 </script>
 <script data-goatcounter="https://acildurumtoplulugu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>window.addEventListener('hashchange',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+location.hash})});</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
