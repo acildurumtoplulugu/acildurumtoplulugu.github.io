@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" font-family="sans-serif">
+<rect width="520" height="220" rx="16" fill="#f0faf3"/>
+<g stroke="#1f2a24" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- small: keyring -->
+<circle cx="70" cy="70" r="18" fill="none"/>
+<rect x="38" y="92" width="22" height="58" rx="6" fill="#d9302b"/><line x1="44" y1="104" x2="54" y2="104" stroke="#fff"/><line x1="44" y1="112" x2="54" y2="112" stroke="#fff"/>
+<rect x="66" y="92" width="14" height="52" rx="5" fill="#3b4b5a"/><circle cx="73" cy="98" r="4" fill="#ffe680"/>
+<path d="M86 96h18l6 10-6 10H86z" fill="#f5a623"/>
+<rect x="90" y="124" width="22" height="30" rx="4" fill="#4a90d9"/>
+<!-- medium: pouch -->
+<path d="M190 70h120l10 110H180z" fill="#6b8e4e"/><path d="M190 70l60 40 60-40" fill="#5a7a40"/>
+<rect x="232" y="128" width="36" height="22" rx="4" fill="#fff"/><path d="M250 132v14M243 139h14" stroke="#d9302b" stroke-width="3"/>
+<!-- large: backpack -->
+<rect x="390" y="56" width="90" height="128" rx="22" fill="#2f6b4f"/><path d="M410 56c0-26 50-26 50 0" fill="none"/>
+<rect x="404" y="120" width="62" height="48" rx="10" fill="#3f8a66"/><line x1="404" y1="138" x2="466" y2="138"/>
+<rect x="472" y="88" width="20" height="46" rx="6" fill="#4a90d9"/>
+</g>
+<g font-size="18" font-weight="700" fill="#1f2a24" text-anchor="middle">
+<text x="75" y="200">Küçük</text><text x="250" y="200">Orta</text><text x="435" y="208">Büyük</text></g>
+<g font-size="13" fill="#4a5a50" text-anchor="middle"><text x="75" y="24">cep, anahtarlık</text><text x="250" y="24">çanta içi kese</text><text x="435" y="24">sırt çantası</text></g>
+</svg>
